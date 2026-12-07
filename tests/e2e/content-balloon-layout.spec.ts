@@ -169,7 +169,7 @@ test('a standard PDP has three useful, separated placements', async ({ page }) =
   const anchors = await page.locator('[data-content-balloon]').evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('data-balloon-anchor')).sort(),
   )
-  expect(anchors).toEqual(['product-guide-note', 'product-related-card', 'product-spec-note'])
+  expect(anchors).toEqual(['product-guide-note', 'product-related-card', 'product-review-note'])
   expect(new Set(await page.locator('[data-content-balloon]').evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute('data-balloon-section')),
   )).size).toBe(3)

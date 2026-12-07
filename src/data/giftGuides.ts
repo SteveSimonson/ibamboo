@@ -646,7 +646,7 @@ export function guidesForRecipient(recipient: GiftRecipientId): GiftGuide[] {
   return giftGuides.filter((g) => g.recipientIds.includes(recipient))
 }
 
-function blackFridayBoost(now = new Date()): number {
+export function blackFridayBoost(now = new Date()): number {
   const y = now.getFullYear()
   const m = now.getMonth() + 1
   const d = now.getDate()
@@ -660,14 +660,18 @@ export function orderedGiftGuides(): GiftGuide[] {
   return [friday, ...giftGuides.filter((g) => g !== friday)]
 }
 
-export function featuredGiftGuides(limit = 5): GiftGuide[] {
-  const month = new Date().getMonth() + 1
-  const scored = giftGuides.map((g) => {
-    const seasonalBoost = g.seasonal?.peakMonths.includes(month) ? 100 : 0
-    const friday = g.slug === 'black-friday' ? blackFridayBoost() : 0
-    const updated = g.updatedAt || g.publishedAt
-    return { g, score: seasonalBoost + friday + (updated >= U ? 10 : 0) }
-  })
+export function featuredGiftGuides(limit = 5, now = new Date()): GiftGuide[] {
+  const month = now.getMonth() + 1
+  const fridayBoost = blackFridayBoost(now)
+  // peakMonths still includes December, so drop the slug once the weekend boost is 0.
+  const scored = giftGuides
+    .filter((g) => g.slug !== 'black-friday' || fridayBoost > 0)
+    .map((g) => {
+      const seasonalBoost = g.seasonal?.peakMonths.includes(month) ? 100 : 0
+      const friday = g.slug === 'black-friday' ? fridayBoost : 0
+      const updated = g.updatedAt || g.publishedAt
+      return { g, score: seasonalBoost + friday + (updated >= U ? 10 : 0) }
+    })
   scored.sort((a, b) => b.score - a.score)
   return scored.slice(0, limit).map((x) => x.g)
 }
