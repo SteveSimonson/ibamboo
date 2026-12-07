@@ -9,7 +9,9 @@
  * - Real 404 status for unknown routes (SPA shell + noindex)
  * - Cache-Control: immutable 1y for hashed /assets/* and /fonts; 1d
  *   must-revalidate for unhashed JS/CSS; 7d for unhashed media
- * - HSTS on every response
+ * - Security headers on every response (HSTS, CSP, nosniff, frame deny)
+ * - Quiz intake: origin allowlist, non-wildcard CORS, 32KB JSON cap,
+ *   honeypot, 8/min per IP. Missing GHL secrets fail closed.
  * - CRM: GoHighLevel contact upsert (secrets GHL_PIT, GHL_LOCATION_ID)
  * - Email: Cloudflare Email Sending binding (`EMAIL`) from hello@ibamboo.com
  *   Domain onboarded: `npx wrangler email sending enable ibamboo.com`
@@ -20,6 +22,15 @@ import routeMetaJson from './generated/routeMeta.json'
 import { handleAdmin, type AdminEnv } from './admin'
 import { cacheControlForPath } from './cache'
 import { htmlShellAsset, renderShell, type RouteMeta } from './renderShell'
+import {
+  corsHeaders,
+  jsonResponse,
+  originAllowed,
+  rateLimited,
+  readJsonBody,
+  secureResponse,
+} from './requestSecurity'
+import type { RateLimiterBinding } from './requestSecurity'
 
 export { renderShell }
 export type { RouteMeta }
@@ -29,6 +40,8 @@ type WorkerEnv = Env &
   AdminEnv & {
     GHL_PIT?: string
     GHL_LOCATION_ID?: string
+    /** Optional. No wrangler binding; in-memory limit is the fallback. */
+    RATE_LIMITER?: RateLimiterBinding
   }
 
 type RouteMetaFile = {
@@ -42,9 +55,6 @@ const routeMeta = routeMetaJson as unknown as RouteMetaFile
 
 const SITE = 'https://ibamboo.com'
 const CANONICAL_HOST = 'ibamboo.com'
-const HSTS = 'max-age=31536000'
-const CSP =
-  "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://conbal.us https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://amazon-flash-catalog.tech-bf6.workers.dev; upgrade-insecure-requests"
 
 type QuizPayload = {
   email?: string
@@ -55,18 +65,18 @@ type QuizPayload = {
   interests?: string[]
   answers?: Record<string, string>
   marketingOptIn?: boolean
+  /** Honeypot. Real quiz clients do not send this. */
+  website?: string
 }
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
-
-function json(data: unknown, status = 200) {
+function json(data: unknown, status = 200, request?: Request) {
+  if (request) return jsonResponse(SITE, request, data, status)
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json', ...CORS },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
   })
 }
 
@@ -244,29 +254,50 @@ async function sendWelcomeEmailGhl(
 }
 
 async function handleQuiz(request: Request, env: WorkerEnv) {
-  let body: QuizPayload
-  try {
-    body = (await request.json()) as QuizPayload
-  } catch {
-    return json({ ok: false, error: 'Invalid JSON body' }, 400)
+  if (await rateLimited(SITE, request, env.RATE_LIMITER)) {
+    return json(
+      { ok: false, error: 'Too many submissions. Please try again later.' },
+      429,
+      request,
+    )
+  }
+
+  const parsed = await readJsonBody<unknown>(request)
+  if (!parsed.ok) {
+    return json(
+      {
+        ok: false,
+        error: parsed.reason === 'too-large' ? 'Request too large.' : 'Invalid JSON body',
+      },
+      parsed.reason === 'too-large' ? 413 : 400,
+      request,
+    )
+  }
+  if (!parsed.value || typeof parsed.value !== 'object' || Array.isArray(parsed.value)) {
+    return json({ ok: false, error: 'Invalid request body.' }, 400, request)
+  }
+
+  const body = parsed.value as QuizPayload
+  if (typeof body.website === 'string' && body.website.trim()) {
+    return json({ ok: true, stored: false }, 200, request)
   }
 
   const recipient = String(body.email || '')
     .trim()
     .toLowerCase()
   if (!isEmail(recipient)) {
-    return json({ ok: false, error: 'Valid email required' }, 400)
+    return json({ ok: false, error: 'Valid email required' }, 400, request)
+  }
+
+  if (!env.GHL_PIT || !env.GHL_LOCATION_ID) {
+    console.error('quiz: missing GHL_PIT or GHL_LOCATION_ID')
+    return json({ ok: false, error: 'Submission could not be completed.' }, 503, request)
   }
 
   try {
-    // CRM still lives in GHL when secrets are present
-    let contactId: string | null = null
-    let isNew = false
-    if (env.GHL_PIT && env.GHL_LOCATION_ID) {
-      const upsert = await ghlUpsertContact(env, body)
-      contactId = upsert.contactId
-      isNew = upsert.isNew
-    }
+    const upsert = await ghlUpsertContact(env, body)
+    const contactId = upsert.contactId
+    const isNew = upsert.isNew
 
     let emailSent = false
     let emailProvider: string | null = null
@@ -292,23 +323,30 @@ async function handleQuiz(request: Request, env: WorkerEnv) {
         } else {
           console.error(
             'Cloudflare email send failed',
-            cfErr instanceof Error ? cfErr.message : cfErr,
+            cfErr instanceof Error ? cfErr.message : 'unknown error',
           )
         }
       }
     }
 
-    return json({
-      ok: true,
-      contactId,
-      isNew,
-      emailSent,
-      emailProvider,
-      vibeId,
-    })
+    return json(
+      {
+        ok: true,
+        contactId,
+        isNew,
+        emailSent,
+        emailProvider,
+        vibeId,
+      },
+      200,
+      request,
+    )
   } catch (e) {
-    const msg = e instanceof Error ? e.message : 'Submit failed'
-    return json({ ok: false, error: msg }, 400)
+    console.error(
+      'quiz submission failed',
+      e instanceof Error ? e.message : 'unknown error',
+    )
+    return json({ ok: false, error: 'Submission could not be completed.' }, 400, request)
   }
 }
 
@@ -447,13 +485,16 @@ async function handleRequest(
   }
 
   if (url.pathname === '/api/quiz') {
+    if (!originAllowed(SITE, request)) {
+      return json({ ok: false, error: 'Forbidden' }, 403, request)
+    }
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CORS })
+      return new Response(null, { status: 204, headers: corsHeaders(SITE, request) })
     }
     if (request.method === 'POST') {
       return handleQuiz(request, env)
     }
-    return json({ ok: false, error: 'Method not allowed' }, 405)
+    return json({ ok: false, error: 'Method not allowed' }, 405, request)
   }
 
   // iBamboo Admin POC control plane
@@ -502,11 +543,6 @@ async function handleRequest(
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const res = await handleRequest(request, env)
-    const out = new Response(res.body, res)
-    out.headers.set('Strict-Transport-Security', HSTS)
-    out.headers.set('X-Content-Type-Options', 'nosniff')
-    out.headers.set('X-Frame-Options', 'DENY')
-    out.headers.set('Content-Security-Policy', CSP)
-    return out
+    return secureResponse(res)
   },
 }
