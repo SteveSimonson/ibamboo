@@ -60,6 +60,30 @@ function jsonLdScript(data: unknown): string {
 /** iBamboo tokens for no-JS readers; visually hidden when html.js. */
 const CRAWLER_HEAD = `<style>#aeo-main{font-family:"DM Sans",system-ui,sans-serif;color:#121a12;background:#f4f5f3;max-width:42rem;margin:0 auto;padding:24px 16px 40px;line-height:1.6}#aeo-main h1,#aeo-main h2,#aeo-main h3{font-family:"Cormorant Garamond",serif;font-weight:600;color:#121a12}#aeo-main p{color:#3a423c}html.js #aeo-main{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style><script>document.documentElement.classList.add('js')</script>`
 
+const HOUSE_NAV_LINKS: readonly { href: string; label: string }[] = [
+  { href: '/', label: 'iBamboo Home' },
+  { href: '/shop', label: 'Shop Bamboo' },
+  { href: '/gifts', label: 'Gift Guides' },
+  { href: '/guides', label: 'Buyer Guides' },
+  { href: '/quiz', label: 'Bamboo Vibe Check' },
+  { href: '/why', label: 'Our Story' },
+  { href: '/about', label: 'About iBamboo' },
+]
+
+function renderLinkNav(
+  links: readonly { href: string; label: string }[],
+  label: string,
+): string {
+  if (!links.length) return ''
+  const items = links
+    .map(
+      (link) =>
+        `<li><a href="${escapeHtmlAttr(link.href)}">${escapeHtmlText(link.label)}</a></li>`,
+    )
+    .join('')
+  return `<nav aria-label="${escapeHtmlAttr(label)}"><ul>${items}</ul></nav>`
+}
+
 export function renderCrawlerArticle(crawler: CrawlerBody): string {
   const paras = crawler.paragraphs
     .map((p) => `<p>${escapeHtmlText(p)}</p>`)
@@ -73,7 +97,12 @@ export function renderCrawlerArticle(crawler: CrawlerBody): string {
           )
           .join('')}</section>`
       : ''
-  return `<article id="aeo-main"><h1>${escapeHtmlText(crawler.h1)}</h1>${paras}${faq}<p>${escapeHtmlText(crawler.disclosure)}</p></article>`
+  const directory =
+    crawler.links && crawler.links.length > 0
+      ? `<section><h2>Curated bamboo links</h2>${renderLinkNav(crawler.links, 'Curated collection links')}</section>`
+      : ''
+  const nav = renderLinkNav(HOUSE_NAV_LINKS, 'iBamboo site navigation')
+  return `<article id="aeo-main"><h1>${escapeHtmlText(crawler.h1)}</h1>${paras}${faq}${directory}${nav}<p>${escapeHtmlText(crawler.disclosure)}</p></article>`
 }
 
 function injectCrawler(html: string, crawler: CrawlerBody): string {

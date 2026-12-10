@@ -58,11 +58,29 @@ export function buildRouteMeta(): RouteMetaFile {
     title: 'Privacy Policy',
     description: 'Privacy Policy for iBamboo.',
     path: '/privacy',
+    crawler: {
+      h1: 'Privacy Policy',
+      paragraphs: [
+        'iBamboo respects visitor privacy and uses minimal technical analytics to keep the catalog fast and reliable.',
+        'When you follow an outbound link from iBamboo to Amazon, Amazon handles checkout, shipping, and payment data under its own privacy terms.',
+      ],
+      faq: [],
+      disclosure: 'As an Amazon Associate, iBamboo may earn from qualifying purchases.',
+    },
   } as any)
   routes['/terms'] = finalizeRouteMeta({
     title: 'Terms of Use',
     description: 'Terms of Use for iBamboo.',
     path: '/terms',
+    crawler: {
+      h1: 'Terms of Use',
+      paragraphs: [
+        'iBamboo is an editorial bamboo living storefront operated by SYMO, LLC. Product availability, pricing, and fulfillment are managed directly by Amazon.',
+        'Product details and Best Sellers rankings are informational and subject to change on Amazon.',
+      ],
+      faq: [],
+      disclosure: 'As an Amazon Associate, iBamboo may earn from qualifying purchases.',
+    },
   } as any)
   routes['/gifts'] = finalizeRouteMeta(giftsHubSeo())
   routes['/guides'] = finalizeRouteMeta(buyerGuidesHubSeo())

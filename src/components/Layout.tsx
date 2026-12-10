@@ -296,7 +296,7 @@ export function Layout() {
                   >
                     <img
                       src={v.avatar.image}
-                      alt=""
+                      alt={v.title}
                       className="size-5 rounded-full object-cover object-top"
                       loading="lazy"
                     />

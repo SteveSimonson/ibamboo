@@ -12,7 +12,8 @@
     "run_worker_first": true
   },
   // Custom domains become the origin (GHL A/CNAME records removed first).
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
     { "pattern": "ibamboo.com", "custom_domain": true },
     { "pattern": "www.ibamboo.com", "custom_domain": true }

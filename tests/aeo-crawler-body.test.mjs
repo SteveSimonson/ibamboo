@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -185,4 +185,25 @@ test('product without enrichment uses tagline/description only', () => {
       para.includes(p.description.slice(0, 20)),
     ),
   )
+})
+
+test('all non-home routes carry crawler body + site nav and sitemap URLs match canonicals', () => {
+  const routeMeta = JSON.parse(
+    readFileSync(join(ROOT, 'worker/generated/routeMeta.json'), 'utf8'),
+  ).routes
+  for (const [route, meta] of Object.entries(routeMeta)) {
+    if (route === '/') continue
+    assert.ok(meta.crawler?.h1, `${route} must carry crawler h1`)
+  }
+  const shopHtml = renderShell(SHELL, routeMeta['/shop'], OG)
+  assert.ok(shopHtml.includes('aria-label="iBamboo site navigation"'))
+  assert.ok(shopHtml.includes(`/product/${products[0].slug}`))
+
+  const sitemap = readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8')
+  const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) =>
+    m[1].replace('https://ibamboo.com', ''),
+  )
+  for (const loc of locs) {
+    assert.equal(routeMeta[loc]?.canonical, `https://ibamboo.com${loc}`, `sitemap ${loc} must be canonical`)
+  }
 })
