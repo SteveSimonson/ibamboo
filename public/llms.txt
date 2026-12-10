@@ -1,0 +1,15 @@
+# iBamboo (https://ibamboo.com)
+
+> Natural bamboo living storefront for kitchen, table, bath, desk, and outdoor spaces. Curated here; fulfilled directly through Amazon.
+
+## Core Destinations
+- [Home](https://ibamboo.com/): Full-house bamboo curation across kitchen, bath, table, desk, and patio.
+- [Shop Catalog](https://ibamboo.com/shop): Filterable catalog of bamboo cutting boards, kitchen organizers, dinnerware, bath caddies, and desk stands.
+- [Bamboo Gift Guides](https://ibamboo.com/gifts): Curated gift edits for housewarmings, hosts, kitchens, and eco-conscious homes.
+- [Buyer Guides](https://ibamboo.com/guides): Care guides and material comparisons for bamboo home goods.
+- [Bamboo Vibe Check](https://ibamboo.com/quiz): Quick persona quiz matching home spaces with bamboo collections.
+- [Our Story](https://ibamboo.com/why) & [About](https://ibamboo.com/about): Editorial curation model and Amazon Associates disclosure.
+
+## Discovery
+- Sitemap: https://ibamboo.com/sitemap.xml
+- Robots Policy: https://ibamboo.com/robots.txt

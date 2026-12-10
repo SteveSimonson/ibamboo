@@ -129,7 +129,8 @@ export function shopSeo(opts: {
   const limited = opts.limited === true && limitedTimeCopy().active
   const q = opts.q || ''
   const categoryHero = getCategoryHero(cat || null)
-  const count = filterProducts({ cat, q, limited }).length
+  const matched = filterProducts({ cat, q, limited })
+  const count = matched.length
 
   const path = cat
     ? `/shop?cat=${cat}${limited ? '&limited=1' : ''}`
@@ -174,6 +175,25 @@ export function shopSeo(opts: {
     image: categoryHero?.image || '/brand/social.png',
     preloadImage: cat && categoryHero ? categoryHero.image : undefined,
     jsonLd: breadcrumbJsonLd(crumbs),
+    crawler: {
+      h1: title,
+      paragraphs: takeCrawlerParagraphs([
+        description,
+        'Every bamboo item on iBamboo is organized by room and material weight so you can compare cutting boards, kitchen prep tools, bath mats, tabletop trays, and desk organizers in one calm catalog before checking out on Amazon.',
+      ]),
+      faq: [],
+      disclosure: AFFILIATE_DISCLOSURE,
+      links: [
+        ...Object.entries(CATEGORY_LABELS).map(([id, label]) => ({
+          href: `/shop?cat=${id}`,
+          label: `${label} bamboo`,
+        })),
+        ...matched.map((p) => ({
+          href: `/product/${p.slug}`,
+          label: p.name,
+        })),
+      ],
+    },
   }
 }
 
@@ -240,11 +260,12 @@ export function productSeo(
 
 export function vibeSeo(vibe: VibeProfile): PageSeo {
   const path = `/vibe/${vibe.id}`
+  const vibeDesc = clipMeta(
+    `${vibe.tagline} ${vibe.story} Meet ${vibe.avatar.name} and shop rooms that match the ${vibe.title} lifestyle on iBamboo.`,
+  )
   return {
     title: `${vibe.title} — bamboo vibe card`,
-    description: clipMeta(
-      `${vibe.tagline} ${vibe.story} Meet ${vibe.avatar.name} and shop rooms that match the ${vibe.title} lifestyle on iBamboo.`,
-    ),
+    description: vibeDesc,
     path,
     image: vibe.avatar.image,
     preloadImage: vibe.scene.image,
@@ -262,18 +283,42 @@ export function vibeSeo(vibe: VibeProfile): PageSeo {
         { name: vibe.title, path },
       ]),
     ],
+    crawler: {
+      h1: `${vibe.title} — ${vibe.avatar.name}`,
+      paragraphs: takeCrawlerParagraphs([
+        vibe.tagline,
+        vibe.story,
+        `Explore bamboo kitchen, table, bath, and desk pieces matched to the ${vibe.title} energy.`,
+      ]),
+      faq: [],
+      disclosure: AFFILIATE_DISCLOSURE,
+      links: Object.entries(CATEGORY_LABELS).map(([id, label]) => ({
+        href: `/shop?cat=${id}`,
+        label: `Shop ${label.toLowerCase()}`,
+      })),
+    },
   }
 }
 
 export function whySeo(): PageSeo {
+  const description =
+    'iBamboo is a destination for natural bamboo living—kitchen, table, bath, and desk. We curate the collection; Amazon handles fulfillment you already trust.'
   return {
     title: 'Our story — bamboo for the whole house',
-    description:
-      'iBamboo is a destination for natural bamboo living—kitchen, table, bath, and desk. We curate the collection; Amazon handles fulfillment you already trust.',
+    description,
     path: '/why',
     image: '/brand/landing-forest.webp',
     preloadImage: '/brand/landing-forest.webp',
     type: 'article',
+    crawler: {
+      h1: 'Our story — bamboo for the whole house',
+      paragraphs: takeCrawlerParagraphs([
+        description,
+        'Instead of drowning shoppers in thousands of mismatched plastic-and-wood knockoffs, iBamboo gathers cohesive bamboo pieces across every room in the house and links directly to verified Amazon listings.',
+      ]),
+      faq: [],
+      disclosure: AFFILIATE_DISCLOSURE,
+    },
   }
 }
 
@@ -315,20 +360,39 @@ export function aboutSeo(): PageSeo {
 }
 
 export function quizSeo(): PageSeo {
+  const description =
+    'Take the 60-second Bamboo Vibe Check. Match with a bamboo lifestyle persona—craft, ritual, focus, host, or nest—then shop rooms that fit.'
   return {
     title: 'Bamboo Vibe Check — find your house energy',
-    description:
-      'Take the 60-second Bamboo Vibe Check. Match with a bamboo lifestyle persona—craft, ritual, focus, host, or nest—then shop rooms that fit.',
+    description,
     path: '/quiz',
+    crawler: {
+      h1: 'Bamboo Vibe Check — find your house energy',
+      paragraphs: takeCrawlerParagraphs([
+        description,
+        'Choose your household rhythm across six quick prompts to pair with Craft, Ritual, Focus, Host, Nest, or Patio bamboo collections.',
+      ]),
+      faq: [],
+      disclosure: AFFILIATE_DISCLOSURE,
+      links: [
+        { href: '/vibe/craft', label: 'Craft vibe' },
+        { href: '/vibe/ritual', label: 'Ritual vibe' },
+        { href: '/vibe/focus', label: 'Focus vibe' },
+        { href: '/vibe/host', label: 'Host vibe' },
+        { href: '/vibe/nest', label: 'Nest vibe' },
+        { href: '/vibe/patio', label: 'Patio vibe' },
+      ],
+    },
   }
 }
 
 export function giftsHubSeo(): PageSeo {
+  const description = clipMeta(
+    `Housewarming, host, kitchen, eco, and Christmas home gifts — ${giftGuides.length} curated iBamboo guides. Chosen here; buy on Amazon.`,
+  )
   return {
     title: 'Bamboo gift guides',
-    description: clipMeta(
-      `Housewarming, host, kitchen, eco, and Christmas home gifts — ${giftGuides.length} curated iBamboo guides. Chosen here; buy on Amazon.`,
-    ),
+    description,
     path: '/gifts',
     image: '/brand/soho-collection.webp',
     jsonLd: [
@@ -346,6 +410,19 @@ export function giftsHubSeo(): PageSeo {
         })),
       }),
     ],
+    crawler: {
+      h1: 'Bamboo gift guides',
+      paragraphs: takeCrawlerParagraphs([
+        description,
+        'Browse seasonal and host-ready bamboo gift guides spanning cutting boards, serving platters, spa bath caddies, and workspace trays.',
+      ]),
+      faq: [],
+      disclosure: AFFILIATE_DISCLOSURE,
+      links: giftGuides.map((g) => ({
+        href: `/gifts/${g.slug}`,
+        label: g.title,
+      })),
+    },
   }
 }
 
@@ -386,6 +463,19 @@ export function giftGuideSeo(g: GiftGuide): PageSeo {
     type: 'article',
     image: g.heroImage || products[0]?.images?.[0] || '/brand/social.png',
     jsonLd,
+    crawler: {
+      h1: g.title,
+      paragraphs: takeCrawlerParagraphs([
+        g.dek,
+        `${g.productEntries.length} curated bamboo gift recommendations selected for ${g.primaryQuery}.`,
+      ]),
+      faq: g.faq.map(({ q, a }) => ({ q, a })),
+      disclosure: AFFILIATE_DISCLOSURE,
+      links: products.map((p) => ({
+        href: `/product/${p.slug}`,
+        label: p.name,
+      })),
+    },
   }
 }
 
@@ -420,6 +510,10 @@ export function buyerGuidesHubSeo(): PageSeo {
       paragraphs: [description],
       faq: [],
       disclosure: AFFILIATE_DISCLOSURE,
+      links: buyerGuides.map((g) => ({
+        href: `/guides/${g.slug}`,
+        label: g.title,
+      })),
     },
   }
 }
@@ -461,7 +555,13 @@ export function buyerGuideSeo(g: BuyerGuide): PageSeo {
     type: 'article',
     image: g.heroImage || products[0]?.images?.[0] || '/brand/social.png',
     jsonLd,
-    crawler: guideCrawler(g),
+    crawler: {
+      ...guideCrawler(g),
+      links: products.map((p) => ({
+        href: `/product/${p.slug}`,
+        label: p.name,
+      })),
+    },
   }
 }
 

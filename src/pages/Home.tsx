@@ -295,7 +295,7 @@ export function Home() {
                   <div className="aspect-[16/10] relative overflow-hidden border-b border-line">
                     <img
                       src={g.heroImage}
-                      alt=""
+                      alt={g.title}
                       className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -470,7 +470,7 @@ export function Home() {
                 <div className="aspect-[4/3] overflow-hidden bg-paper-2">
                   <img
                     src={v.avatar.image}
-                    alt=""
+                    alt={`${v.title} — ${v.avatar.name}`}
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500"
                     loading="lazy"
                   />
@@ -496,7 +496,7 @@ export function Home() {
       <section className="relative overflow-hidden">
         <img
           src="/brand/soho-collection.webp"
-          alt=""
+          alt="Natural bamboo furniture and tableware in the iBamboo Soho collection"
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
         />
