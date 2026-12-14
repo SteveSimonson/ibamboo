@@ -1,3 +1,4 @@
+import { similarProducts, youMayAlsoLike } from '../data/catalog'
 /**
  * Per-route SEO descriptors — single source of truth shared by the React
  * pages (client hydration via <Seo>) and the build-time route-meta generator
@@ -41,7 +42,7 @@ import {
 } from './seo'
 
 export const AFFILIATE_DISCLOSURE =
-  'As an Amazon Associate, iBamboo may earn from qualifying purchases.'
+  'As an Amazon Associate, iBamboo earns from qualifying purchases.'
 
 function collapseWs(s: string): string {
   return s.replace(/\s+/g, ' ').trim()
@@ -75,8 +76,18 @@ export function takeCrawlerParagraphs(
 }
 
 function productCrawler(p: Product, enrichment?: ProductEnrichment): CrawlerBody {
+  const similar = similarProducts(p)
+  const related = youMayAlsoLike(p, 8)
+    .filter(item => !similar.some(peer => peer.id === item.id))
+    .slice(0, 4)
+  const links = [
+    ...[...similar, ...related].map(item => ({ href: `/product/${item.slug}`, label: item.name })),
+    ...buyerGuides.filter(g => g.productEntries.some(e => e.productSlug === p.slug))
+      .map(g => ({ href: `/guides/${g.slug}`, label: g.title })),
+  ]
   if (enrichment) {
     return {
+      links,
       h1: p.name,
       paragraphs: takeCrawlerParagraphs([
         enrichment.reviewSnapshot.verdict,
@@ -87,6 +98,7 @@ function productCrawler(p: Product, enrichment?: ProductEnrichment): CrawlerBody
     }
   }
   return {
+    links,
     h1: p.name,
     paragraphs: [p.tagline, p.description]
       .map((s) => (s ? collapseWs(s) : ''))
@@ -221,14 +233,12 @@ export function productSeo(
         ? `${p.description} ${enrichment.reviewSnapshot.verdict}`
         : p.description || p.tagline,
       path: productPath,
+      editorial: enrichment?.reviewSnapshot,
       images: (thumbs.length ? thumbs : mainChain).filter(
         (u) => !isQuietPlaceholder(u),
       ),
-      price: p.priceHint,
       asin: p.asin,
       brand: p.brand,
-      rating: p.rating,
-      reviewCount: p.reviewCount,
       category: categoryLabel(p.category),
     }),
     breadcrumbJsonLd([
@@ -314,7 +324,7 @@ export function whySeo(): PageSeo {
       h1: 'Our story — bamboo for the whole house',
       paragraphs: takeCrawlerParagraphs([
         description,
-        'Instead of drowning shoppers in thousands of mismatched plastic-and-wood knockoffs, iBamboo gathers cohesive bamboo pieces across every room in the house and links directly to verified Amazon listings.',
+        'Instead of drowning shoppers in thousands of mismatched plastic-and-wood knockoffs, iBamboo gathers cohesive bamboo pieces across every room in the house and links directly to Amazon listings.',
       ]),
       faq: [],
       disclosure: AFFILIATE_DISCLOSURE,

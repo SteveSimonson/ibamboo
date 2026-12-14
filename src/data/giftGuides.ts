@@ -72,7 +72,7 @@ export const giftGuides: GiftGuide[] = [
         rank: 6,
         priceBand: 'under-50',
         giftWhy:
-          'Soft structure for a table that is still learning its rhythm. Texture without fuss. Works as a standalone under-$25 gift or as a pair with plates.',
+          'Soft structure for a table that is still learning its rhythm. Texture without fuss. Works as a standalone gift or as a pair with plates.',
       },
       {
         productSlug: 'entry-key-tray',
@@ -96,7 +96,7 @@ export const giftGuides: GiftGuide[] = [
       },
       {
         heading: 'How to choose in sixty seconds',
-        body: 'They cook → board + utensils. They host → tray or placemats. Bare bones everything → plate set or the utensil set first. Budget under $25? Key tray, coasters, or the utensil set alone still lands as intentional.',
+        body: 'They cook → board + utensils. They host → tray or placemats. Bare bones everything → plate set or the utensil set first. Keeping it simple? Key tray, coasters, or the utensil set alone still lands as intentional.',
       },
     ],
     faq: [
@@ -187,7 +187,7 @@ export const giftGuides: GiftGuide[] = [
         rank: 8,
         priceBand: 'under-50',
         giftWhy:
-          'Dips, olives, finishing salts — separated instead of piled on one plate. Looks intentional for cocktail hour. Under-$20 finish for a bigger host gift.',
+          'Dips, olives, finishing salts — separated instead of piled on one plate. Looks intentional for cocktail hour. A finishing touch for a bigger host gift.',
       },
     ],
     sections: [
@@ -259,7 +259,7 @@ export const giftGuides: GiftGuide[] = [
         rank: 4,
         priceBand: 'under-50',
         giftWhy:
-          'Eggs, fish, nonstick pans — thin edges matter. A focused trio for cooks who already own bulkier spoons. Excellent under-$20 kitchen gift.',
+          'Eggs, fish, nonstick pans — thin edges matter. A focused trio for cooks who already own bulkier spoons. Excellent kitchen gift.',
       },
       {
         productSlug: 'end-grain-butcher-block',
@@ -344,7 +344,7 @@ export const giftGuides: GiftGuide[] = [
         rank: 2,
         priceBand: 'under-50',
         giftWhy:
-          'A drawer upgrade with zero learning curve. Low cost, high “they thought about plastic” signal without a sermon. Bundle with the toothbrush set for a bath kit under $20.',
+          'A drawer upgrade with zero learning curve. Low cost, high “they thought about plastic” signal without a sermon. Bundle with the toothbrush set for a bath kit.',
       },
       {
         productSlug: 'artisan-cooking-utensil-set',
@@ -407,7 +407,7 @@ export const giftGuides: GiftGuide[] = [
         a: 'Handles are typically compostable or easier to recycle than full plastic brushes; nylon bristles often need removal first. Check the specific listing. Frame the gift as a better daily tool, not perfect zero-waste.',
       },
       {
-        q: 'What is the best under-$15 eco gift?',
+        q: 'What is the best small eco gift?',
         a: 'Toothbrush set, cotton swabs, soap dish, or chopsticks. All clear, usable, and hard to misread as clutter.',
       },
       {

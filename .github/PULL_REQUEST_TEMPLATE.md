@@ -16,7 +16,7 @@
 
 - [ ] `npm run lint` passes
 - [ ] `npm run build` passes
-- [ ] Affiliate tag still applied (`iu0e3-20` or env)
+- [ ] Affiliate tag still applied (`ibambooweb-20` or env)
 - [ ] No secrets (`.env`, credentials) in the diff
 - [ ] If catalog changed: categories still look complete; images are real CDN URLs where possible
 

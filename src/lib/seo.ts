@@ -156,11 +156,9 @@ export function productJsonLd(opts: {
   description: string
   path: string
   images: string[]
-  price?: number
+  editorial?: { verdict: string; love: string[]; caveats: string[] }
   asin?: string
   brand?: string
-  rating?: number
-  reviewCount?: number
   category?: string
 }) {
   const images = opts.images
@@ -187,32 +185,19 @@ export function productJsonLd(opts: {
     data.gtin = undefined
   }
 
-  if (opts.price != null && opts.price > 0) {
-    const asin =
-      opts.asin && /^[A-Z0-9]{10}$/i.test(opts.asin) ? opts.asin : ''
-    data.offers = {
-      '@type': 'Offer',
-      url: asin
-        ? `https://www.amazon.com/dp/${asin}?tag=iu0e3-20`
-        : absoluteUrl(opts.path),
-      priceCurrency: 'USD',
-      price: opts.price.toFixed(2),
-      seller: { '@type': 'Organization', name: 'Amazon' },
-    }
-  }
-
-  if (
-    opts.rating != null &&
-    opts.reviewCount != null &&
-    opts.reviewCount > 0 &&
-    opts.reviewCount % 1000 !== 0
-  ) {
-    data.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: opts.rating,
-      reviewCount: opts.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
+  if (opts.editorial) {
+    const notes = (items: string[]) => ({
+      '@type': 'ItemList',
+      itemListElement: items.map((name, i) => ({
+        '@type': 'ListItem', position: i + 1, name,
+      })),
+    })
+    data.review = {
+      '@type': 'Review',
+      author: { '@type': 'Organization', name: SITE_NAME },
+      reviewBody: opts.editorial.verdict,
+      positiveNotes: notes(opts.editorial.love),
+      negativeNotes: notes(opts.editorial.caveats),
     }
   }
 

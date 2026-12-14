@@ -410,7 +410,7 @@ writeFileSync(
       weekOf,
       fetchedAt,
       expiresAt,
-      associateTag: 'iu0e3-20',
+      associateTag: 'ibambooweb-20',
       productCount: products.length,
       products,
       marketing,

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Gift } from 'lucide-react'
 import {
-  BUDGET_LABELS,
   RECIPIENT_LABELS,
   orderedGiftGuides,
 } from '../data/giftGuides'
@@ -63,10 +62,6 @@ export function GiftsHubPage() {
               .map((id) => RECIPIENT_LABELS[id] || id)
               .filter(Boolean)
               .slice(0, 2)
-            const budgets = g.budgetBands
-              .map((b) => BUDGET_LABELS[b])
-              .filter(Boolean)
-              .slice(0, 2)
             return (
               <Link
                 key={g.slug}
@@ -95,11 +90,7 @@ export function GiftsHubPage() {
                   <p className="mt-2 text-sm text-ink-soft line-clamp-3 flex-1 leading-relaxed">
                     {g.dek}
                   </p>
-                  {budgets.length > 0 && (
-                    <p className="mt-3 text-[11px] text-muted">
-                      {budgets.join(' · ')} · {g.productEntries.length} picks
-                    </p>
-                  )}
+                  <p className="mt-3 text-[11px] text-muted">{g.productEntries.length} picks</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-bamboo">
                     Open guide <ArrowRight className="size-4" />
                   </span>

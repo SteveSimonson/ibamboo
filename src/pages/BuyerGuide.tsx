@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ChevronDown, Clock3, Compass, ExternalLink } from 'lucide-react'
-import { CATEGORY_LABELS, formatMoney, getProduct } from '../data/catalog'
+import { CATEGORY_LABELS, getProduct } from '../data/catalog'
 import { buyerGuides, getBuyerGuide } from '../data/buyerGuides'
 import { ProductCard } from '../components/ProductCard'
 import { Seo } from '../components/Seo'
@@ -198,7 +198,7 @@ export function BuyerGuidePage() {
                         </Link>
                       </h3>
                       <p className="mt-1 text-sm text-muted">
-                        ~{formatMoney(product.priceHint)} on Amazon · varies
+                        We earn a commission on qualifying Amazon purchases.
                       </p>
                       <p className="mt-4 text-sm text-ink-soft leading-relaxed flex-1">
                         {entry.pickWhy}
@@ -220,7 +220,6 @@ export function BuyerGuidePage() {
                               id: product.id,
                               name: product.name,
                               category: product.category,
-                              price: product.priceHint,
                               asin: product.asin,
                               location: `buyer_guide_${guide.slug}`,
                             })

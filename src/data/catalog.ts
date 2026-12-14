@@ -247,22 +247,32 @@ export function bsrLeaders(limit = 12, pool: Product[] = shopProducts): Product[
 }
 
 /** Same category + collection first, then same category. Pass live pool when available. */
+// Only call items alternatives when they share a specific shopping need.
+const comparisonGroups = [
+  /mattress topper/, /shoe rack/, /bath mat/, /bath(?:tub)? (?:tray|caddy)/,
+  /shower (?:bench|stool)/, /toothbrush holder/, /toothbrush/, /soap (?:holder|dish)/,
+  /salad (?:tossers|servers)/, /salad bowl/, /cooking (?:spoon|utensil)|spoons? for cooking/,
+  /charcuterie|cheese board/, /(?:cutting|chopping) boards?/, /drawer (?:organizer|divider)/,
+  /laptop stand|vertical laptop/, /monitor (?:stand|riser)/, /standing desk/,
+  /wind chime/, /disposable.*plate/, /suction.*(?:plate|bowl)/, /laundry hamper/,
+]
+
+function comparisonGroup(p: Product) {
+  const text = `${p.slug} ${p.name}`.toLowerCase().replace(/[-_]+/g, ' ')
+  return comparisonGroups.find(pattern => pattern.test(text))
+}
+
 export function similarProducts(
   product: Product,
   limit = 4,
   pool: Product[] = shopProducts,
 ): Product[] {
-  const rest = pool.filter((p) => p.id !== product.id)
-  const sameCollection = rest.filter(
-    (p) =>
-      p.collection === product.collection && p.category === product.category,
-  )
-  const sameCategory = rest.filter(
-    (p) =>
-      p.category === product.category &&
-      !sameCollection.some((s) => s.id === p.id),
-  )
-  return [...sameCollection, ...sameCategory].slice(0, limit)
+  const group = comparisonGroup(product)
+  if (!group) return []
+  return pool
+    .filter(p => p.id !== product.id && p.category === product.category &&
+      (!product.asin || p.asin !== product.asin) && comparisonGroup(p) === group)
+    .slice(0, limit)
 }
 
 export function youMayAlsoLike(
@@ -282,19 +292,14 @@ export function youMayAlsoLike(
   }
 
   const cats = new Set([product.category, ...(adjacent[product.category] ?? [])])
-  const lo = (product.priceHint || 20) * 0.45
-  const hi = (product.priceHint || 20) * 2.4
-
   const scored = pool
     .filter((p) => p.id !== product.id)
     .map((p) => {
       let score = 0
       if (cats.has(p.category)) score += 3
       if (p.collection === product.collection) score += 2
-      if (p.priceHint >= lo && p.priceHint <= hi) score += 2
       if (p.limitedTime) score += 2
       if (p.badge) score += 1
-      if ((p.rating ?? 0) >= 4.3) score += 1
       if (p.category !== product.category) score += 1
       return { p, score }
     })

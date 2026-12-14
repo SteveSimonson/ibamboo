@@ -7,9 +7,8 @@ import {
   ExternalLink,
   Gift,
 } from 'lucide-react'
-import { formatMoney, getProduct } from '../data/catalog'
+import { getProduct } from '../data/catalog'
 import {
-  BUDGET_LABELS,
   getGiftGuide,
   giftGuides,
 } from '../data/giftGuides'
@@ -161,17 +160,6 @@ export function GiftGuidePage() {
           <span>{entries.length} picks</span>
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {guide.budgetBands.map((b) => (
-            <span
-              key={b}
-              className="rounded-full border border-line bg-card px-3 py-1 text-[11px] font-semibold text-ink-soft"
-            >
-              {BUDGET_LABELS[b] || b}
-            </span>
-          ))}
-        </div>
-
         <div className="mt-10 border-t border-line pt-10">
           <Paragraphs text={guide.intro} />
         </div>
@@ -209,9 +197,6 @@ export function GiftGuidePage() {
                           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-bamboo">
                             #{entry.rank ?? i + 1}
                             {entry.badge ? ` · ${entry.badge}` : ''}
-                            {entry.priceBand
-                              ? ` · ${BUDGET_LABELS[entry.priceBand] || entry.priceBand}`
-                              : ''}
                           </p>
                           <h3 className="mt-1.5 font-display text-xl font-semibold">
                             <Link
@@ -222,7 +207,7 @@ export function GiftGuidePage() {
                             </Link>
                           </h3>
                           <p className="mt-1 text-sm text-muted">
-                            ~{formatMoney(product.priceHint)} on Amazon · varies
+                            We earn a commission on qualifying Amazon purchases.
                           </p>
                         </div>
                       </div>
@@ -246,7 +231,6 @@ export function GiftGuidePage() {
                               id: product.id,
                               name: product.name,
                               category: product.category,
-                              price: product.priceHint,
                               asin: product.asin,
                               location: `gift_guide_${guide.slug}`,
                             })

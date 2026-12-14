@@ -75,7 +75,7 @@ export function ProductEnrichmentSections({
   guideNote?: ReactNode
   reviewNote?: ReactNode
 }) {
-  const { reviewSnapshot: r, blog, faq, setupTips, researchNotes } = enrichment
+  const { reviewSnapshot: r, blog, faq, setupTips } = enrichment
 
   return (
     <div className="mt-16 space-y-16">
@@ -90,26 +90,18 @@ export function ProductEnrichmentSections({
               Review snapshot
             </h2>
           </div>
-          {r.ratingNote ? (
-            <p className="text-[11px] text-muted max-w-[14rem] text-right leading-snug hidden sm:block">
-              {r.ratingNote}
-            </p>
-          ) : null}
         </div>
 
         <div className="rounded-2xl border border-line bg-card p-6 sm:p-8 space-y-8">
           <p className="text-base sm:text-lg text-ink font-medium leading-relaxed border-l-2 border-bamboo/50 pl-4">
             {r.verdict}
           </p>
-          {r.ratingNote ? (
-            <p className="text-[11px] text-muted sm:hidden">{r.ratingNote}</p>
-          ) : null}
 
           <div className="grid md:grid-cols-2 gap-8">
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <ThumbsUp className="size-4 text-bamboo" />
-                <h3 className="text-sm font-bold text-ink">What people love</h3>
+                <h3 className="text-sm font-bold text-ink">What we like</h3>
               </div>
               <ChipList items={r.love} tone="love" />
             </div>
@@ -222,18 +214,6 @@ export function ProductEnrichmentSections({
               <FaqItem key={f.q} q={f.q} a={f.a} />
             ))}
           </div>
-          {researchNotes && researchNotes.length > 0 ? (
-            <p className="text-[11px] text-muted mt-4 leading-relaxed">
-              Editorial synthesis informed by public review themes (
-              {researchNotes.join(' · ')}
-              ). Original iBamboo copy—not scraped listings.
-            </p>
-          ) : (
-            <p className="text-[11px] text-muted mt-4 leading-relaxed">
-              Editorial synthesis from public review themes. Original iBamboo
-              copy—not scraped listings. Confirm live specs and price on Amazon.
-            </p>
-          )}
         </section>
       ) : null}
     </div>

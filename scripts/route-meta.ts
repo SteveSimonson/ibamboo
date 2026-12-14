@@ -65,7 +65,7 @@ export function buildRouteMeta(): RouteMetaFile {
         'When you follow an outbound link from iBamboo to Amazon, Amazon handles checkout, shipping, and payment data under its own privacy terms.',
       ],
       faq: [],
-      disclosure: 'As an Amazon Associate, iBamboo may earn from qualifying purchases.',
+      disclosure: 'As an Amazon Associate, iBamboo earns from qualifying purchases.',
     },
   } as any)
   routes['/terms'] = finalizeRouteMeta({
@@ -79,7 +79,7 @@ export function buildRouteMeta(): RouteMetaFile {
         'Product details and Best Sellers rankings are informational and subject to change on Amazon.',
       ],
       faq: [],
-      disclosure: 'As an Amazon Associate, iBamboo may earn from qualifying purchases.',
+      disclosure: 'As an Amazon Associate, iBamboo earns from qualifying purchases.',
     },
   } as any)
   routes['/gifts'] = finalizeRouteMeta(giftsHubSeo())
