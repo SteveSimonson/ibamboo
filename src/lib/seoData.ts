@@ -153,10 +153,12 @@ export function shopSeo(opts: {
         : '/shop'
 
   const title = cat
-    ? `${CATEGORY_LABELS[cat]} bamboo`
+    ? cat === 'cutting-boards'
+      ? 'Best Bamboo Cutting Boards (Kitchen & Bulk Picks)'
+      : `Bamboo ${CATEGORY_LABELS[cat]} — Top Rated Picks`
     : limited
       ? 'This week’s limited bamboo options'
-      : 'Shop bamboo for every room'
+      : 'Shop Bamboo Cutting Boards, Kitchen & Home Picks'
 
   const description =
     cat && categoryHero
