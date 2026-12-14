@@ -26,7 +26,7 @@ test('built index.html contains the homepage h1, nav links, and hero alt', () =>
   for (const img of heroes) {
     assert.match(img, new RegExp(`alt="${HERO_ALT}"`))
   }
-  assert.match(html, /tag=iu0e3-20/)
+  assert.match(html, /tag=ibambooweb-20/)
 })
 
 test('built spa shell stays empty so other routes do not ship the homepage', () => {

@@ -1,3 +1,4 @@
+import { AFFILIATE_DISCLOSURE } from '../lib/seoData'
 import { Link, NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { Menu, Search, X } from 'lucide-react'
 import { useLayoutEffect, useState } from 'react'
@@ -310,8 +311,7 @@ export function Layout() {
         <div className="border-t border-white/10 py-4 px-4 text-center text-[11px] text-paper/40 tracking-wide space-y-1.5">
           <p>© {new Date().getFullYear()} iBamboo · Bamboo living, elevated</p>
           <p>
-            As an affiliate, iBamboo may earn a referral commission on
-            qualifying purchases.{' '}
+            {AFFILIATE_DISCLOSURE}{' '}
             <Link to="/about" className="underline hover:text-paper">
               About
             </Link>

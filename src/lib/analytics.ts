@@ -87,7 +87,6 @@ export function trackRegistration(opts: {
     marketing_opt_in: opts.marketingOptIn,
     has_first_name: opts.hasFirstName,
     success: opts.success,
-    currency: 'USD',
     value: opts.success ? 1 : 0,
   })
   trackEvent(opts.success ? 'registration_success' : 'registration_failed', {
@@ -117,13 +116,10 @@ export function trackViewItem(opts: {
   id: string
   name: string
   category: string
-  price?: number
   asin?: string
   limitedTime?: boolean
 }) {
   trackEvent('view_item', {
-    currency: 'USD',
-    value: opts.price ?? 0,
     item_id: opts.id,
     item_name: opts.name,
     item_category: opts.category,
@@ -136,7 +132,6 @@ export function trackSelectItem(opts: {
   id: string
   name: string
   category: string
-  price?: number
   listName?: string
 }) {
   trackEvent('select_item', {
@@ -144,8 +139,6 @@ export function trackSelectItem(opts: {
     item_id: opts.id,
     item_name: opts.name,
     item_category: opts.category,
-    value: opts.price ?? 0,
-    currency: 'USD',
   })
 }
 
@@ -154,18 +147,21 @@ export function trackAmazonClick(opts: {
   id: string
   name: string
   category: string
-  price?: number
   asin?: string
   location: string
 }) {
+  if (typeof window === 'undefined' || navigator.doNotTrack === '1' ||
+      ('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)) return
+  const placement = ['product_card', 'gift_guide', 'buyer_guide'].find(
+    prefix => opts.location.startsWith(prefix),
+  ) ?? (/^product_page_(primary|secondary|rationale|after_enrichment|sticky)$/.test(opts.location)
+    ? opts.location : 'other')
   trackEvent('amazon_click', {
     item_id: opts.id,
     item_name: opts.name,
     item_category: opts.category,
     item_variant: opts.asin,
-    value: opts.price ?? 0,
-    currency: 'USD',
-    click_location: opts.location,
+    click_location: placement,
     outbound: true,
   })
   // Also fire GA ecommerce-style select for funnels that expect it

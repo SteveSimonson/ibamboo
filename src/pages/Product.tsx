@@ -1,3 +1,5 @@
+import { ProductComparison, MobileOffer } from '../components/ProductComparison'
+import { AFFILIATE_DISCLOSURE } from '../lib/seoData'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
@@ -13,7 +15,6 @@ import {
 import {
   categoryLabel,
   formatExpiry,
-  formatMoney,
   showLimitedPlacement,
   getProduct,
   productGalleryThumbs,
@@ -33,7 +34,6 @@ import {
   deriveBalloonPlan,
   editorialTypesForTier,
 } from '../lib/balloonPlan'
-import { StarRating } from '../components/StarRating'
 import { Seo } from '../components/Seo'
 import { affiliateUrl } from '../lib/amazon'
 import { trackAmazonClick, trackViewItem } from '../lib/analytics'
@@ -64,7 +64,6 @@ export function ProductPage() {
   const productId = product?.id
   const productName = product?.name
   const productCategory = product?.category
-  const productPrice = product?.priceHint
   const productAsin = product?.asin
   const productLimited = product?.limitedTime
   // SL1000: the main viewer renders up to ~686px CSS (retina headroom); thumb
@@ -80,7 +79,6 @@ export function ProductPage() {
       id: productId,
       name: productName,
       category: productCategory,
-      price: productPrice,
       asin: productAsin,
       limitedTime: productLimited,
     })
@@ -88,7 +86,6 @@ export function ProductPage() {
     productId,
     productName,
     productCategory,
-    productPrice,
     productAsin,
     productLimited,
   ])
@@ -166,7 +163,9 @@ export function ProductPage() {
     name: p.name,
   })
   const similar = similarProducts(p, 4, flash.products)
-  const alsoLike = youMayAlsoLike(p, 4, flash.products)
+  const alsoLike = youMayAlsoLike(p, 8, flash.products)
+    .filter(item => !similar.some(peer => peer.id === item.id))
+    .slice(0, 4)
   const main = mainSrc || mainChain[0] || ''
   const until = formatExpiry(p.expiresAt)
 
@@ -175,7 +174,6 @@ export function ProductPage() {
       id: p.id,
       name: p.name,
       category: p.category,
-      price: p.priceHint,
       asin: p.asin,
       location,
     })
@@ -309,25 +307,12 @@ export function ProductPage() {
                   By <span className="font-semibold text-ink-soft">{product.brand}</span>
                 </p>
               )}
-              <div className="mt-3">
-                <StarRating
-                  rating={product.rating}
-                  count={product.reviewCount}
-                  size="md"
-                />
-              </div>
             </div>
 
-            <div className="flex items-baseline gap-3">
-              <span className="price text-3xl">{formatMoney(product.priceHint)}</span>
-              {product.listPrice != null &&
-                product.listPrice > product.priceHint && (
-                  <span className="text-muted line-through tabular-nums">
-                    {formatMoney(product.listPrice)}
-                  </span>
-                )}
-              <span className="text-xs text-muted">on Amazon · varies</span>
-            </div>
+            {shopUrl && <p className="text-sm text-ink-soft">{AFFILIATE_DISCLOSURE}</p>}
+            <a className="inline-block text-sm font-semibold underline underline-offset-4" href="#compare">
+              {similar.length ? 'Compare alternatives' : 'How we choose'}
+            </a>
 
             <p className="text-ink-soft leading-relaxed">{product.tagline}</p>
 
@@ -356,16 +341,17 @@ export function ProductPage() {
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="btn-amazon !w-full !py-4 text-base"
+                data-primary-offer
                 onClick={() => onAmazonClick('product_page_primary')}
               >
-                Buy on Amazon <ExternalLink className="size-4" />
+                Buy on Amazon (paid link) <ExternalLink className="size-4" />
               </a>
             </div>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
               {[
                 { icon: Truck, t: 'Amazon shipping' },
-                { icon: Package, t: 'Prime eligible*' },
+                { icon: Package, t: 'Check Prime status' },
                 { icon: Shield, t: 'Secure checkout' },
               ].map((x) => (
                 <div
@@ -380,7 +366,7 @@ export function ProductPage() {
               ))}
             </div>
             <p className="text-[10px] text-muted">
-              *Prime eligibility depends on the seller listing on Amazon.
+              Prime eligibility depends on the seller listing on Amazon.
             </p>
           </div>
         </div>
@@ -518,7 +504,7 @@ export function ProductPage() {
                 className="btn-primary"
                 onClick={() => onAmazonClick('product_page_after_enrichment')}
               >
-                Buy on Amazon <ExternalLink className="size-4" />
+                Buy on Amazon (paid link) <ExternalLink className="size-4" />
               </a>
             </div>
           </div>
@@ -549,6 +535,8 @@ export function ProductPage() {
         )}
 
         {/* Similar */}
+        <ProductComparison product={p} alternatives={similar} />
+
         {similar.length > 0 && (
           <section className="mt-20">
             <div className="flex items-end justify-between mb-8">
@@ -618,6 +606,9 @@ export function ProductPage() {
           </section>
         )}
       </div>
+      {shopUrl && (
+        <MobileOffer href={shopUrl} onClick={() => onAmazonClick('product_page_sticky')} />
+      )}
     </div>
   )
 }

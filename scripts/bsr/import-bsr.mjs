@@ -31,7 +31,7 @@ loadCreatorsEnv(join(ROOT, '.env'))
 const TAG =
   process.env.VITE_AMAZON_ASSOCIATE_TAG ||
   process.env.AMAZON_ASSOCIATE_TAG ||
-  'iu0e3-20'
+  'ibambooweb-20'
 
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'

@@ -119,7 +119,7 @@ test('renderShell injects crawler article before #root for a product', () => {
   assert.ok(articleAt > 0 && rootAt > articleAt)
 
   assert.equal(
-    html.includes('iu0e3-20'),
+    html.includes('ibambooweb-20'),
     false,
     'Associate tag must not appear in visible crawler HTML',
   )
@@ -140,7 +140,7 @@ test('about routeMeta is indexable with AboutPage JSON-LD and crawler body', () 
   const html = renderShell(SHELL, meta, OG)
   assert.match(html, /<article id="aeo-main">/)
   assert.match(html, /About iBamboo/)
-  assert.equal(html.includes('iu0e3-20'), false)
+  assert.equal(html.includes('ibambooweb-20'), false)
 })
 
 test('renderShell skips crawler article on routes without crawler meta', () => {

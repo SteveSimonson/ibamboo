@@ -142,7 +142,7 @@ for (const width of WIDTHS) {
     const amazonLinks = page.locator('a[href*="amazon.com"]')
     const hrefs = await amazonLinks.evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))
     expect(hrefs.length).toBeGreaterThan(0)
-    expect(hrefs.every((href) => new URL(href).searchParams.get('tag') === 'iu0e3-20')).toBe(true)
+    expect(hrefs.every((href) => new URL(href).searchParams.get('tag') === 'ibambooweb-20')).toBe(true)
 
     if (width >= 768) {
       const gridAudit = await page.locator('[data-balloon-role="grid-tile"]').evaluate((node) => {
@@ -347,4 +347,33 @@ test('short and empty Shop results never become balloon-led', async ({ page }) =
   await page.goto('/shop?q=definitely-no-such-bamboo-product')
   await expect(page.getByText('No matches')).toBeVisible()
   await expect(page.locator('[data-content-balloon]')).toHaveCount(0)
+})
+
+test('mobile comparison preserves the paid link and excludes unrelated items', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await loadWithFacts(page, NIAGARA_PATH)
+  const sticky = page.getByRole('link', { name: 'Check price on Amazon (paid link)' })
+  await expect(sticky).toHaveCount(0)
+  const primary = page.locator('[data-primary-offer]')
+  const href = await primary.getAttribute('href')
+  expect(href).toContain('tag=')
+  await page.getByRole('link', { name: 'Compare alternatives' }).click()
+  await expect(page.locator('#compare')).toBeInViewport()
+  await expect(page.locator('#compare')).toContainText('BEDLORE')
+  await expect(page.locator('#compare')).not.toContainText('Shoe Rack')
+  await expect(sticky).toHaveAttribute('href', href!)
+  await expect(sticky).toHaveAttribute('rel', /sponsored/)
+  await expectNoHorizontalOverflow(page)
+  await page.locator('footer').last().scrollIntoViewIfNeeded()
+  await expect(sticky).toHaveCount(0)
+})
+
+test('toothbrush storage is distinct from toothbrush packs', async ({ page }) => {
+  await mockSmartDelivery(page)
+  for (const slug of ['gfware-toothbrush-holders-for-bathrooms-5-slots-bamboo-toothbrush-holder-kids-el', 'gaia-guy-gaia-guy-bamboo-toothbrush-travel-case']) {
+    await page.goto('/product/' + slug)
+    await expect(page.locator('#compare-heading')).toHaveText('How we choose')
+    await expect(page.locator('#compare article')).toHaveCount(0)
+    await expect(page.locator('body')).not.toContainText('toothbrush pack replaces the handle')
+  }
 })

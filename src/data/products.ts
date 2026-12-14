@@ -3680,7 +3680,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Small, 19.7 x 13 inches",
-    "Listed around $32 on the product page",
     "GOBAM bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3688,10 +3687,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Small, 19.7 x 13 inches"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $32"
     },
     {
       "label": "Brand",
@@ -3725,7 +3720,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "2 pack; fits standard toothbrush sizes; airholes at both ends for drying",
-    "Listed around $11 on the product page",
     "Gaia Guy bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3733,10 +3727,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "2 pack; fits standard toothbrush sizes; airholes at both ends for drying"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $11"
     },
     {
       "label": "Brand",
@@ -3769,7 +3759,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "3+1 piece set: 16x11, 12.6x8.7, and 10x7 in bamboo boards plus storage rack",
-    "Listed around $20 on the product page",
     "Empune cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3777,10 +3766,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "3+1 piece set: 16x11, 12.6x8.7, and 10x7 in bamboo boards plus storage rack"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $20"
     },
     {
       "label": "Brand",
@@ -3814,7 +3799,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Hand wash recommended; set of 3 boards; XL 17.0x12.0x1.0 in, L 14.0x10.0x1.0 in, M 10.0x",
-    "Listed around $52 on the product page",
     "Kikcoin cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3822,10 +3806,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Hand wash recommended; set of 3 boards; XL 17.0x12.0x1.0 in, L 14.0x10.0x1.0 in,"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $52"
     },
     {
       "label": "Brand",
@@ -3858,7 +3838,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Hand wash only; do not soak or wash in dishwasher; measures 9 x 6.5 x 5/8 inches",
-    "Listed around $15 on the product page",
     "Totally Bamboo cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3866,10 +3845,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Hand wash only; do not soak or wash in dishwasher; measures 9 x 6.5 x 5/8 inches"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $15"
     },
     {
       "label": "Brand",
@@ -3903,7 +3878,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Expands from 28.5 in to 41 in; wipe with damp cloth",
-    "Listed around $23 on the product page",
     "Yirilan bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3911,10 +3885,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Expands from 28.5 in to 41 in; wipe with damp cloth"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $23"
     },
     {
       "label": "Brand",
@@ -3948,7 +3918,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "6-piece set; each utensil 12 in long; caramelized (not dyed) bamboo, gentle on nonstick ",
-    "Listed around $13 on the product page",
     "ENTOKIC kitchen",
     "Confirm the live Amazon page before you buy"
   ],
@@ -3956,10 +3925,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "6-piece set; each utensil 12 in long; caramelized (not dyed) bamboo, gentle on n"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $13"
     },
     {
       "label": "Brand",
@@ -3993,7 +3958,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Hand wash only and dry promptly; not dishwasher-safe, not for long soaking; 6 pieces; 11",
-    "Listed around $8 on the product page",
     "Lochantie kitchen",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4001,10 +3965,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Hand wash only and dry promptly; not dishwasher-safe, not for long soaking; 6 pi"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $8"
     },
     {
       "label": "Brand",
@@ -4038,7 +3998,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Hand wash only; not dishwasher safe; boards measure 8\", 11\" and 13\"; 3-piece set",
-    "Listed around $20 on the product page",
     "Totally Bamboo cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4046,10 +4005,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Hand wash only; not dishwasher safe; boards measure 8\", 11\" and 13\"; 3-piece set"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $20"
     },
     {
       "label": "Brand",
@@ -4082,7 +4037,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "15\"L x 11\"W x 0.7\"Th",
-    "Listed around $25 on the product page",
     "Greener Chef cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4090,10 +4044,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "15\"L x 11\"W x 0.7\"Th"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $25"
     },
     {
       "label": "Brand",
@@ -4127,7 +4077,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Hand wash only; do not soak; 7.5 inch diameter; set of 3",
-    "Listed around $46 on the product page",
     "cluzelar dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4135,10 +4084,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Hand wash only; do not soak; 7.5 inch diameter; set of 3"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $46"
     },
     {
       "label": "Brand",
@@ -4172,7 +4117,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "3 tiers, 4 hooks; 10.2\"D x 24.8\"W x 66.9\"H",
-    "Listed around $66 on the product page",
     "SONGMICS bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4180,10 +4124,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "3 tiers, 4 hooks; 10.2\"D x 24.8\"W x 66.9\"H"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $66"
     },
     {
       "label": "Brand",
@@ -4217,7 +4157,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "10.2 x 24.8 x 72.8 inches; 4-tier over-the-toilet bathroom organizer, model UBTS041N01",
-    "Listed around $68 on the product page",
     "SONGMICS bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4225,10 +4164,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "10.2 x 24.8 x 72.8 inches; 4-tier over-the-toilet bathroom organizer, model UBTS"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $68"
     },
     {
       "label": "Brand",
@@ -4261,7 +4196,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "6-piece set; solid bamboo",
-    "Listed around $9 on the product page",
     "BIA Cordon Bleu kitchen",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4269,10 +4203,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "6-piece set; solid bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $9"
     },
     {
       "label": "Brand",
@@ -4303,7 +4233,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "17.6 x 12 x 0.7 in; hand-wash only; solid bamboo",
-    "Listed around $14 on the product page",
     "Empune cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4311,10 +4240,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "17.6 x 12 x 0.7 in; hand-wash only; solid bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $14"
     },
     {
       "label": "Brand",
@@ -4348,7 +4273,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "10 x 8 x 0.6 in; hand wash only; solid bamboo",
-    "Listed around $10 on the product page",
     "Brite Concepts cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4356,10 +4280,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "10 x 8 x 0.6 in; hand wash only; solid bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $10"
     },
     {
       "label": "Brand",
@@ -4393,7 +4313,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "3-piece set; 15\"L x 12\"W x 11\"Th as listed; bamboo, deep-carbonized",
-    "Listed around $22 on the product page",
     "BTHW cutting boards",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4401,10 +4320,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "3-piece set; 15\"L x 12\"W x 11\"Th as listed; bamboo, deep-carbonized"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $22"
     },
     {
       "label": "Brand",
@@ -4438,7 +4353,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "6.25 x 6.25 x 2.75 in each; 4-pack; hand-wash only; 100% pure bamboo, no melamine",
-    "Listed around $26 on the product page",
     "Belari dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4446,10 +4360,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "6.25 x 6.25 x 2.75 in each; 4-pack; hand-wash only; 100% pure bamboo, no melamin"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $26"
     },
     {
       "label": "Brand",
@@ -4483,7 +4393,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "10.2 x 23.6 x 51.2 in (26 x 60 x 130 cm); 5-tier freestanding rack, each shelf holds up ",
-    "Listed around $55 on the product page",
     "SONGMICS bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4491,10 +4400,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "10.2 x 23.6 x 51.2 in (26 x 60 x 130 cm); 5-tier freestanding rack, each shelf h"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $55"
     },
     {
       "label": "Brand",
@@ -4528,7 +4433,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "Set of 4 bowls, 12 x 3.5 in; dishwasher safe; 70% bamboo fiber / 30% heavyweight melamin",
-    "Listed around $25 on the product page",
     "Generic dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4536,10 +4440,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Set of 4 bowls, 12 x 3.5 in; dishwasher safe; 70% bamboo fiber / 30% heavyweight"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $25"
     },
     {
       "label": "Brand",
@@ -4568,7 +4468,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "3-tier; 10.04 x 25.2 x 70.87 in; solid bamboo; tool-free assembly; no melamine",
-    "Listed around $30 on the product page",
     "AmazerBath bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4576,10 +4475,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "3-tier; 10.04 x 25.2 x 70.87 in; solid bamboo; tool-free assembly; no melamine"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $30"
     },
     {
       "label": "Brand",
@@ -4613,7 +4508,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "16 x 16 x 26 in; 2-piece set (hamper with lid + removable liner); natural bamboo wood",
-    "Listed around $50 on the product page",
     "Vriccc organization",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4621,10 +4515,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "16 x 16 x 26 in; 2-piece set (hamper with lid + removable liner); natural bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $50"
     },
     {
       "label": "Brand",
@@ -4658,7 +4548,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "9.8 in diameter x 5.2 in tall bowl, 8.7 in spoon; 4-piece set (bowl, serving spoon, spor",
-    "Listed around $21 on the product page",
     "GEHE dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4666,10 +4555,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "9.8 in diameter x 5.2 in tall bowl, 8.7 in spoon; 4-piece set (bowl, serving spo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $21"
     },
     {
       "label": "Brand",
@@ -4703,7 +4588,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "11.6-inch diameter; 4-piece set (bowl, wooden lid, spoon and fork); bamboo fiber bowl wi",
-    "Listed around $26 on the product page",
     "BAMBOO LAND dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4711,10 +4595,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "11.6-inch diameter; 4-piece set (bowl, wooden lid, spoon and fork); bamboo fiber"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $26"
     },
     {
       "label": "Brand",
@@ -4748,7 +4628,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "13.3 x 6.7 x 11.9 in, expands to 25 in; 8 compartments; 100% natural bamboo; no melamine",
-    "Listed around $40 on the product page",
     "ZOOFOX desk",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4756,10 +4635,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "13.3 x 6.7 x 11.9 in, expands to 25 in; 8 compartments; 100% natural bamboo; no "
-    },
-    {
-      "label": "Price seen",
-      "value": "about $40"
     },
     {
       "label": "Brand",
@@ -4793,7 +4668,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "12.2 x 6.7 x 7.8 in; 5 compartments including a slide-out drawer; arrives fully assemble",
-    "Listed around $27 on the product page",
     "ZAVOOS desk",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4801,10 +4675,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "12.2 x 6.7 x 7.8 in; 5 compartments including a slide-out drawer; arrives fully "
-    },
-    {
-      "label": "Price seen",
-      "value": "about $27"
     },
     {
       "label": "Brand",
@@ -4838,7 +4708,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "4-piece set; 12 in L x 4 in W; pakkawood (material listed as bamboo)",
-    "Listed around $25 on the product page",
     "Island Bamboo kitchen",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4846,10 +4715,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "4-piece set; 12 in L x 4 in W; pakkawood (material listed as bamboo)"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $25"
     },
     {
       "label": "Brand",
@@ -4879,7 +4744,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "10.24 x 5.12 x 8.46 in; wipe clean with a damp cloth; solid bamboo",
-    "Listed around $18 on the product page",
     "PEKER bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4887,10 +4751,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "10.24 x 5.12 x 8.46 in; wipe clean with a damp cloth; solid bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $18"
     },
     {
       "label": "Brand",
@@ -4924,7 +4784,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "6.7 x 16.14 x 12 in; 3 removable drawers and 13 compartments (10 open shelves); solid ba",
-    "Listed around $35 on the product page",
     "X-cosrack bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4932,10 +4791,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "6.7 x 16.14 x 12 in; 3 removable drawers and 13 compartments (10 open shelves); "
-    },
-    {
-      "label": "Price seen",
-      "value": "about $35"
     },
     {
       "label": "Brand",
@@ -4969,7 +4824,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "5.9 x 5.9 x 16.1 in; holds 3 mega toilet paper rolls; solid natural bamboo, free-standin",
-    "Listed around $34 on the product page",
     "Suwyaner bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -4977,10 +4831,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "5.9 x 5.9 x 16.1 in; holds 3 mega toilet paper rolls; solid natural bamboo, free"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $34"
     },
     {
       "label": "Brand",
@@ -5014,7 +4864,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "9.8 x 7.1 x 25.7 in; solid bamboo; free-standing assembly required; no melamine",
-    "Listed around $43 on the product page",
     "Wealone bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5022,10 +4871,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "9.8 x 7.1 x 25.7 in; solid bamboo; free-standing assembly required; no melamine"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $43"
     },
     {
       "label": "Brand",
@@ -5059,7 +4904,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "14 inch square salad bowl with 2 salad hands; hand-wash only, do not soak or wash in dis",
-    "Listed around $60 on the product page",
     "Totally Bamboo dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5067,10 +4911,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "14 inch square salad bowl with 2 salad hands; hand-wash only, do not soak or was"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $60"
     },
     {
       "label": "Brand",
@@ -5104,7 +4944,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "11.8 in diameter x 3.55 in high, 130 oz; 1 piece; hand-wash only; solid bamboo, no melam",
-    "Listed around $21 on the product page",
     "LEXA dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5112,10 +4951,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "11.8 in diameter x 3.55 in high, 130 oz; 1 piece; hand-wash only; solid bamboo, "
-    },
-    {
-      "label": "Price seen",
-      "value": "about $21"
     },
     {
       "label": "Brand",
@@ -5149,7 +4984,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "2-pack; 15.75 x 11.81 x 7.48 in; wipe with damp cloth only; solid natural bamboo",
-    "Listed around $20 on the product page",
     "Fibogollo dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5157,10 +4991,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "2-pack; 15.75 x 11.81 x 7.48 in; wipe with damp cloth only; solid natural bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $20"
     },
     {
       "label": "Brand",
@@ -5194,7 +5024,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "20.5 x 11.75 x 10.5 in (2.75 in when collapsed); wipe with a damp cloth and mild soap; s",
-    "Listed around $33 on the product page",
     "BirdRock Home dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5202,10 +5031,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "20.5 x 11.75 x 10.5 in (2.75 in when collapsed); wipe with a damp cloth and mild"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $33"
     },
     {
       "label": "Brand",
@@ -5239,7 +5064,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "31 x 13 x 64.77 in; 100% natural bamboo; magnetic door closure; no melamine",
-    "Listed around $136 on the product page",
     "EASTALOLO bath",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5247,10 +5071,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "31 x 13 x 64.77 in; 100% natural bamboo; magnetic door closure; no melamine"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $136"
     },
     {
       "label": "Brand",
@@ -5284,7 +5104,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "Bowl 9.84 x 9.84 x 3.15 in plus two 7.1 x 3.74 x 0.31 in mixing forks; hand-wash only, n",
-    "Listed around $21 on the product page",
     "QENWKXZ dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5292,10 +5111,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Bowl 9.84 x 9.84 x 3.15 in plus two 7.1 x 3.74 x 0.31 in mixing forks; hand-wash"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $21"
     },
     {
       "label": "Brand",
@@ -5329,7 +5144,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "Big bowl 9.8 in diameter x 4.4 in deep, ~3.7 qt (3500 ml); 4 small bowls 5.9 x 1.8 in, 4",
-    "Listed around $26 on the product page",
     "ShineMe kitchen",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5337,10 +5151,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "Big bowl 9.8 in diameter x 4.4 in deep, ~3.7 qt (3500 ml); 4 small bowls 5.9 x 1"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $26"
     },
     {
       "label": "Brand",
@@ -5374,7 +5184,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "12-piece set (4 plates, 4 bowls, 4 cups); dishwasher safe; bamboo fiber",
-    "Listed around $28 on the product page",
     "Stephan Roberts dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5382,10 +5191,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "12-piece set (4 plates, 4 bowls, 4 cups); dishwasher safe; bamboo fiber"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $28"
     },
     {
       "label": "Brand",
@@ -5419,7 +5224,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "4 plates, each 10 x 1.2 in; top-rack dishwasher safe, not microwave safe; bamboo fiber (",
-    "Listed around $19 on the product page",
     "GET FRESH dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5427,10 +5231,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "4 plates, each 10 x 1.2 in; top-rack dishwasher safe, not microwave safe; bamboo"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $19"
     },
     {
       "label": "Brand",
@@ -5464,7 +5264,6 @@ export const products: Product[] = [
   "material": "Bamboo fiber and melamine",
   "features": [
     "17-piece set; dishwasher safe; 85% bamboo fiber and 15% melamine",
-    "Listed around $55 on the product page",
     "Kitzini dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5472,10 +5271,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "17-piece set; dishwasher safe; 85% bamboo fiber and 15% melamine"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $55"
     },
     {
       "label": "Brand",
@@ -5509,7 +5304,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "15.7 x 12.2 x 1.57 in; FSC 100% solid bamboo; foldable legs with handles and raised edge",
-    "Listed around $17 on the product page",
     "Artmeer dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5517,10 +5311,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "15.7 x 12.2 x 1.57 in; FSC 100% solid bamboo; foldable legs with handles and rai"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $17"
     },
     {
       "label": "Brand",
@@ -5554,7 +5344,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "8.2 x 12.5 in (S size); handmade woven bamboo strips with wood and glass; candle not inc",
-    "Listed around $70 on the product page",
     "BOOMLATU outdoor",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5562,10 +5351,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "8.2 x 12.5 in (S size); handmade woven bamboo strips with wood and glass; candle"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $70"
     },
     {
       "label": "Brand",
@@ -5599,7 +5384,6 @@ export const products: Product[] = [
   "material": "Bamboo",
   "features": [
     "9.84 x 9.84 x 9.84 in (25x25x25 cm); 1 piece; handmade woven bamboo holder for tealight ",
-    "Listed around $42 on the product page",
     "MAGICLULU dining",
     "Confirm the live Amazon page before you buy"
   ],
@@ -5607,10 +5391,6 @@ export const products: Product[] = [
     {
       "label": "Limit",
       "value": "9.84 x 9.84 x 9.84 in (25x25x25 cm); 1 piece; handmade woven bamboo holder for t"
-    },
-    {
-      "label": "Price seen",
-      "value": "about $42"
     },
     {
       "label": "Brand",

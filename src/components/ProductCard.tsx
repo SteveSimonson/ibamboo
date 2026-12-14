@@ -3,7 +3,6 @@ import { Clock3, ExternalLink } from 'lucide-react'
 import {
   type Product,
   categoryLabel,
-  formatMoney,
   isFreshExpiry,
   showLimitedPlacement,
   primaryImage,
@@ -12,7 +11,6 @@ import {
 import { affiliateUrl } from '../lib/amazon'
 import { trackAmazonClick, trackSelectItem } from '../lib/analytics'
 import { isQuietPlaceholder } from '../lib/productImages'
-import { StarRating } from './StarRating'
 
 export function ProductCard({
   product,
@@ -48,7 +46,6 @@ export function ProductCard({
             id: product.id,
             name: product.name,
             category: product.category,
-            price: product.priceHint,
             listName,
           })
         }
@@ -148,25 +145,7 @@ export function ProductCard({
               {product.tagline}
             </p>
           ) : null}
-          <div className="mt-1">
-            <StarRating rating={product.rating} count={product.reviewCount} />
-          </div>
-          <div className="mt-auto pt-3 flex items-end justify-between gap-2 border-t border-line/70">
-            <div className="flex items-baseline gap-2">
-              <span className={`price ${compact ? 'text-base' : 'text-lg'}`}>
-                {formatMoney(product.priceHint)}
-              </span>
-              {product.listPrice != null &&
-                product.listPrice > product.priceHint && (
-                  <span className="text-xs text-muted line-through tabular-nums">
-                    {formatMoney(product.listPrice)}
-                  </span>
-                )}
-            </div>
-            <span className="text-[11px] font-semibold text-bamboo opacity-0 group-hover:opacity-100 transition">
-              View
-            </span>
-          </div>
+          <span className="mt-auto pt-3 text-xs font-semibold text-ink-soft border-t border-line/70">View details →</span>
         </div>
       </Link>
       <div className="px-4 pb-4">
@@ -181,13 +160,12 @@ export function ProductCard({
               id: product.id,
               name: product.name,
               category: product.category,
-              price: product.priceHint,
               asin: product.asin,
               location: `product_card:${listName}`,
             })
           }}
         >
-          Buy on Amazon <ExternalLink className="size-3.5" />
+          Amazon (paid link) <ExternalLink className="size-3.5" />
         </a>
       </div>
     </article>

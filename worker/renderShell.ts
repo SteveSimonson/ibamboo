@@ -10,6 +10,7 @@ export type CrawlerBody = {
   paragraphs: string[]
   faq: { q: string; a: string }[]
   disclosure: string
+  links?: { href: string; label: string }[]
 }
 
 export type RouteMeta = {
