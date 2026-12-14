@@ -206,3 +206,9 @@
     animation: vibe-float 5s ease-in-out infinite;
   }
 }
+
+
+/* Keep the long product comparison jump stable while images load. */
+html:has(#compare) {
+  scroll-behavior: auto;
+}

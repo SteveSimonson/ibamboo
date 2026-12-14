@@ -250,7 +250,7 @@ export function bsrLeaders(limit = 12, pool: Product[] = shopProducts): Product[
 // Only call items alternatives when they share a specific shopping need.
 const comparisonGroups = [
   /mattress topper/, /shoe rack/, /bath mat/, /bath(?:tub)? (?:tray|caddy)/,
-  /shower (?:bench|stool)/, /toothbrush holder/, /toothbrush/, /soap (?:holder|dish)/,
+  /shower (?:bench|stool)/, /toothbrush (?:travel )?case/, /toothbrush holder/, /toothbrush/, /soap (?:holder|dish)/,
   /salad (?:tossers|servers)/, /salad bowl/, /cooking (?:spoon|utensil)|spoons? for cooking/,
   /charcuterie|cheese board/, /(?:cutting|chopping) boards?/, /drawer (?:organizer|divider)/,
   /laptop stand|vertical laptop/, /monitor (?:stand|riser)/, /standing desk/,

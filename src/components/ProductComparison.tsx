@@ -53,20 +53,20 @@ export function MobileOffer({ href, onClick }: { href: string; onClick: () => vo
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     const offer = document.querySelector('[data-primary-offer]')
-    if (!offer || typeof IntersectionObserver === 'undefined') return
+    if (!offer) return
     const footer = document.querySelector('footer')
-    let passedOffer = false
-    let inFooter = false
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === offer) passedOffer = entry.boundingClientRect.bottom <= 0
-        if (entry.target === footer) inFooter = entry.isIntersecting
-      }
-      setVisible(passedOffer && !inFooter)
-    })
-    observer.observe(offer)
-    if (footer) observer.observe(footer)
-    return () => observer.disconnect()
+    // A jump to #compare can skip the offer without any intersection.
+    function update() {
+      setVisible(offer!.getBoundingClientRect().bottom <= 0 &&
+        (!footer || footer.getBoundingClientRect().top > window.innerHeight))
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [href])
   if (!visible) return null
   return (

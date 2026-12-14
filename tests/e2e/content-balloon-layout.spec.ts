@@ -367,3 +367,13 @@ test('mobile comparison preserves the paid link and excludes unrelated items', a
   await page.locator('footer').last().scrollIntoViewIfNeeded()
   await expect(sticky).toHaveCount(0)
 })
+
+test('toothbrush storage is distinct from toothbrush packs', async ({ page }) => {
+  await mockSmartDelivery(page)
+  for (const slug of ['gfware-toothbrush-holders-for-bathrooms-5-slots-bamboo-toothbrush-holder-kids-el', 'gaia-guy-gaia-guy-bamboo-toothbrush-travel-case']) {
+    await page.goto('/product/' + slug)
+    await expect(page.locator('#compare-heading')).toHaveText('How we choose')
+    await expect(page.locator('#compare article')).toHaveCount(0)
+    await expect(page.locator('body')).not.toContainText('toothbrush pack replaces the handle')
+  }
+})
