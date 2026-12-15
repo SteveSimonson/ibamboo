@@ -3,6 +3,7 @@
   "name": "ibamboo",
   "main": "worker/index.ts",
   "compatibility_date": "2026-07-01",
+  "analytics_engine_datasets": [{ "binding": "REFERRALS", "dataset": "shopper_referrals" }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

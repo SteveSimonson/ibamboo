@@ -38,6 +38,7 @@ export type { RouteMeta }
 /** Secrets not always present in generated Env until re-run wrangler types after secret put */
 type WorkerEnv = Env &
   AdminEnv & {
+  REFERRALS?: { writeDataPoint(data: { indexes: string[]; blobs: string[] }): void }
     GHL_PIT?: string
     GHL_LOCATION_ID?: string
     /** Optional. No wrangler binding; in-memory limit is the fallback. */
@@ -468,6 +469,23 @@ async function handleRequest(
   env: WorkerEnv,
 ): Promise<Response> {
   const url = new URL(request.url)
+  // Count only fixed categories. Do not store URLs, products, IPs or recipients.
+  if (url.pathname.startsWith('/api/referral/')) {
+    const match = /^\/api\/referral\/(friend|newsletter|social|partner|other)\/(view|copy|share|outbound)$/.exec(url.pathname)
+    if (!match || request.method !== 'POST' || url.search ||
+        request.headers.get('Origin') !== url.origin || url.origin !== 'https://ibamboo.com') {
+      return new Response(null, { status: 400 })
+    }
+    // Workers can expose a stream even for an empty POST. Reject actual bytes.
+    if (request.body && !(await request.body.getReader().read()).done) {
+      return new Response(null, { status: 400 })
+    }
+    if (request.headers.get('Sec-GPC') !== '1' && request.headers.get('DNT') !== '1') {
+      env.REFERRALS?.writeDataPoint({ indexes: ['ibamboo'], blobs: ['ibamboo', match[1], match[2]] })
+    }
+    return new Response(null, { status: 204 })
+  }
+
   const host = url.hostname.toLowerCase()
 
   // Canonical host + protocol in one 301 hop. Scoped to production hosts so
