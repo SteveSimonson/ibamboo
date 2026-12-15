@@ -23,7 +23,7 @@ import {
   deriveBalloonPlan,
 } from '../lib/balloonPlan'
 import { Seo } from '../components/Seo'
-import { shopSeo } from '../lib/seoData'
+import { CUTTING_BOARDS_FAQS, shopSeo } from '../lib/seoData'
 import { useFlashCatalog } from '../hooks/useFlashCatalog'
 import { shopGridInsertions } from '../lib/shopBalloonGrid'
 
@@ -306,6 +306,27 @@ export function Shop() {
         {/* Second touch after browsing — stronger CTA */}
         {cat ? (
           <CategoryVibeCheck category={cat as Category} placement="end" />
+        ) : null}
+
+        {cat === 'cutting-boards' ? (
+          <section className="mt-12 max-w-3xl space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+              Bamboo cutting board buying &amp; care FAQ
+            </h2>
+            <dl className="space-y-3">
+              {CUTTING_BOARDS_FAQS.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="rounded-2xl border border-line bg-card p-5 space-y-1.5"
+                >
+                  <dt className="font-semibold text-ink">{faq.q}</dt>
+                  <dd className="text-sm text-ink-soft leading-relaxed">
+                    {faq.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         ) : null}
       </div>
     </div>

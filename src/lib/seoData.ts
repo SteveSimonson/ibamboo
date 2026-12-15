@@ -131,6 +131,25 @@ export function homeSeo(): PageSeo {
   }
 }
 
+export const CUTTING_BOARDS_FAQS: { q: string; a: string }[] = [
+  {
+    q: 'Are bamboo cutting boards good for kitchen knives?',
+    a: 'Yes, when you choose an end-grain or well-oiled Moso bamboo board. Bamboo is slightly harder than maple (around 1,380 Janka) and resists deep knife scarring, making it durable for daily prep while gentler on blades than glass, marble, or stone.',
+  },
+  {
+    q: 'What is the difference between edge-grain and end-grain bamboo cutting boards?',
+    a: 'Edge-grain bamboo boards are lighter, thinner, and ideal for everyday fruit, vegetable, and serving prep. End-grain bamboo butcher blocks orient the fibers vertically so the blade slips between fibers, offering better self-healing and heft for heavy chopping.',
+  },
+  {
+    q: 'Can you put a bamboo cutting board in the dishwasher?',
+    a: 'No. Dishwasher heat and prolonged soaking cause bamboo laminations to swell, warp, or split. Hand-wash with warm mild soap, wipe dry immediately, stand upright to air-dry, and condition monthly with food-grade mineral oil or beeswax board cream.',
+  },
+  {
+    q: 'What thickness should I look for in a bamboo cutting board?',
+    a: 'For everyday meal prep, look for at least 0.6 to 0.75 inches thick so the board resists warping. For heavy carving or countertop butcher-block use, choose 1 to 1.5 inches thick with a perimeter juice groove and side grip handles.',
+  },
+]
+
 export function shopSeo(opts: {
   cat?: string
   limited?: boolean
@@ -182,20 +201,45 @@ export function shopSeo(opts: {
     crumbs.push({ name: 'This week', path: '/shop?limited=1' })
   }
 
+  const isCuttingBoards = cat === 'cutting-boards'
+  const shopJsonLd: Record<string, unknown>[] = [breadcrumbJsonLd(crumbs)]
+  if (isCuttingBoards) {
+    const faqLd = faqPageJsonLd(CUTTING_BOARDS_FAQS, path)
+    if (faqLd) shopJsonLd.push(faqLd)
+    if (matched.length > 0) {
+      shopJsonLd.push(
+        itemListJsonLd({
+          name: 'Best Bamboo Cutting Boards',
+          path,
+          items: matched.slice(0, 20).map((p, i) => ({
+            name: p.name,
+            path: `/product/${p.slug}`,
+            position: i + 1,
+          })),
+        }),
+      )
+    }
+  }
+
   return {
     title,
     description,
     path,
     image: categoryHero?.image || '/brand/social.png',
     preloadImage: cat && categoryHero ? categoryHero.image : undefined,
-    jsonLd: breadcrumbJsonLd(crumbs),
+    jsonLd: shopJsonLd,
     crawler: {
       h1: title,
       paragraphs: takeCrawlerParagraphs([
         description,
+        ...(isCuttingBoards
+          ? [
+              'Compare Moso and carbonized bamboo cutting boards by thickness, juice grooves, multi-piece nesting sets, and stand storage before buying on Amazon.',
+            ]
+          : []),
         'Every bamboo item on iBamboo is organized by room and material weight so you can compare cutting boards, kitchen prep tools, bath mats, tabletop trays, and desk organizers in one calm catalog before checking out on Amazon.',
       ]),
-      faq: [],
+      faq: isCuttingBoards ? CUTTING_BOARDS_FAQS : [],
       disclosure: AFFILIATE_DISCLOSURE,
       links: [
         ...Object.entries(CATEGORY_LABELS).map(([id, label]) => ({
