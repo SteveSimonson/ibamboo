@@ -72,6 +72,10 @@ export const buyerGuides: BuyerGuide[] = [
         body: 'Food-safe mineral oil or board cream when the surface looks dry or pale. Wipe on, wait, wipe off excess. Over-oiling leaves a greasy film; under-oiling invites cracking at the edges.',
       },
       {
+        heading: 'Bamboo cutting board size & thickness reference chart',
+        body: 'Small bar & citrus boards (9x12 in, 0.5–0.6 in thick) fit tight studio counters. Daily driver prep boards (12x18 in, 0.75 in thick) handle 90% of home cooking without warping. Extra-large carving boards (16x22 in, 0.8–1.0 in thick with a deep juice groove) hold roasts and turkeys cleanly. End-grain bamboo butcher blocks (1.25–1.5 in thick) give maximum knife-edge protection and weight stability.',
+      },
+      {
         heading: 'Smell and stain reality',
         body: 'Onion and beet happen. Lemon and salt scrubs help some stains; deep odors often need time and oil, not bleach baths that wreck fibers. Severely warped boards retire to décor — shopping again is cheaper than food safety denial.',
       },
@@ -85,6 +89,14 @@ export const buyerGuides: BuyerGuide[] = [
       {
         q: 'How often should I oil?',
         a: 'When the board looks dry or water stops beading lightly. Weekly for heavy use; monthly for light use is a common range — your climate wins over calendars.',
+      },
+      {
+        q: 'What oil should I use on a bamboo cutting board?',
+        a: 'Use USP food-grade mineral oil or a mineral-oil and beeswax board conditioner. Never use olive, canola, or vegetable cooking oils — they oxidize and turn rancid inside the bamboo fibers.',
+      },
+      {
+        q: 'Can you fix a slightly warped bamboo cutting board?',
+        a: 'Mild cupping can sometimes be relaxed by lightly misting the concave side with warm water, placing the board concave-side down on a flat towel with a heavy pot overnight, then drying upright and oiling both faces evenly.',
       },
       {
         q: 'One board or several?',
