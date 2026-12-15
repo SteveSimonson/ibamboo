@@ -472,8 +472,12 @@ async function handleRequest(
   // Count only fixed categories. Do not store URLs, products, IPs or recipients.
   if (url.pathname.startsWith('/api/referral/')) {
     const match = /^\/api\/referral\/(friend|newsletter|social|partner|other)\/(view|copy|share|outbound)$/.exec(url.pathname)
-    if (!match || request.method !== 'POST' || url.search || request.body ||
+    if (!match || request.method !== 'POST' || url.search ||
         request.headers.get('Origin') !== url.origin || url.origin !== 'https://ibamboo.com') {
+      return new Response(null, { status: 400 })
+    }
+    // Workers can expose a stream even for an empty POST. Reject actual bytes.
+    if (request.body && !(await request.body.getReader().read()).done) {
       return new Response(null, { status: 400 })
     }
     if (request.headers.get('Sec-GPC') !== '1' && request.headers.get('DNT') !== '1') {
