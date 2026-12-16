@@ -105,13 +105,13 @@ export function Layout() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 sm:h-[4.75rem] flex items-center justify-between gap-4">
           <Link
             to="/"
-            className="group flex items-center shrink-0 py-1"
+            className="group flex min-w-0 items-center py-1"
             aria-label="iBamboo home"
           >
             <img
               src="/brand/logo-wordmark.png"
               alt="iBamboo"
-              className="h-9 sm:h-11 w-auto max-w-[min(52vw,15rem)] object-contain object-left transition duration-200 group-hover:opacity-85"
+              className="h-9 sm:h-11 w-auto max-w-full sm:max-w-[15rem] object-contain object-left transition duration-200 group-hover:opacity-85"
               width={395}
               height={114}
               decoding="async"
@@ -159,7 +159,7 @@ export function Layout() {
             </Link>
             <Link
               to={limited.active ? '/shop?limited=1' : '/shop'}
-              className="hidden sm:inline-flex btn-primary !py-2.5 !px-5 text-xs overflow-hidden min-w-0 truncate"
+              className="inline-flex btn-primary !py-2.5 !px-2.5 sm:!px-5 text-xs overflow-hidden min-w-0 truncate"
             >
               {limited.active ? 'Shop this week' : 'Shop the house'}
             </Link>
