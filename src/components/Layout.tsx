@@ -1,7 +1,7 @@
 import { AFFILIATE_DISCLOSURE } from '../lib/seoData'
 import { Link, NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { Menu, Search, X } from 'lucide-react'
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { formatExpiry, isBlackFridaySeason, limitedTimeCopy } from '../data/catalog'
 import { VIBE_LIST, vibePath } from '../data/vibes'
 import type { Category } from '../data/types'
@@ -59,6 +59,7 @@ function navClass(active: boolean) {
 
 export function Layout() {
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
   const limited = limitedTimeCopy()
   const until = formatExpiry(limited.expiresAt ?? undefined)
@@ -101,7 +102,14 @@ export function Layout() {
       </div>
       ) : null}
 
-      <header className="sticky top-0 z-50 bg-paper/92 backdrop-blur-xl border-b border-line shadow-[0_1px_0_rgba(18,26,18,0.04)]">
+      <header
+        onKeyDown={(event) => {
+          if (open && event.key === 'Escape' && !event.defaultPrevented && menuButton.current?.getClientRects().length) {
+            setOpen(false)
+            menuButton.current.focus()
+          }
+        }}
+        className="sticky top-0 z-50 bg-paper/92 backdrop-blur-xl border-b border-line shadow-[0_1px_0_rgba(18,26,18,0.04)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 sm:h-[4.75rem] flex items-center justify-between gap-4">
           <Link
             to="/"
@@ -168,6 +176,7 @@ export function Layout() {
               className="lg:hidden p-2.5 rounded-xl border border-line bg-card"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
+              ref={menuButton}
               aria-expanded={open}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -176,7 +185,7 @@ export function Layout() {
         </div>
 
         {open && (
-          <div className="lg:hidden border-t border-line bg-paper/98 px-4 py-3 space-y-1 shadow-lg">
+          <div className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-paper/98 px-4 py-3 space-y-1 shadow-lg">
             {nav.map((item) => {
               const active = isActive(item)
               const to = item.kind === 'link' ? item.to : shopHref(item)
