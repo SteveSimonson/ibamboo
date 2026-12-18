@@ -109,8 +109,8 @@ export function Layout() {
             menuButton.current.focus()
           }
         }}
-        className="sticky top-0 z-50 bg-paper/92 backdrop-blur-xl border-b border-line shadow-[0_1px_0_rgba(18,26,18,0.04)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 sm:h-[4.75rem] flex items-center justify-between gap-4">
+        className="@container sticky top-0 z-50 bg-paper/92 backdrop-blur-xl border-b border-line shadow-[0_1px_0_rgba(18,26,18,0.04)]">
+        <div className="mx-auto max-w-7xl @max-[20rem]:gap-1 @max-[20rem]:px-2 px-4 @min-[40rem]:px-6 h-16 @min-[40rem]:h-[4.75rem] flex items-center justify-between gap-4">
           <Link
             to="/"
             className="group flex min-w-0 items-center py-1"
@@ -119,7 +119,7 @@ export function Layout() {
             <img
               src="/brand/logo-wordmark.png"
               alt="iBamboo"
-              className="h-9 sm:h-11 w-auto max-w-full sm:max-w-[15rem] object-contain object-left transition duration-200 group-hover:opacity-85"
+              className="h-9 @min-[40rem]:h-11 w-auto max-w-full @min-[40rem]:max-w-[15rem] object-contain object-left transition duration-200 group-hover:opacity-85"
               width={395}
               height={114}
               decoding="async"
@@ -127,7 +127,7 @@ export function Layout() {
           </Link>
 
           <nav
-            className="hidden lg:flex items-center gap-0.5 flex-1 justify-center"
+            className="hidden @min-[76rem]:flex items-center gap-0.5 flex-1 justify-center"
             aria-label="Primary"
           >
             {nav.map((item) => {
@@ -160,20 +160,20 @@ export function Layout() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/shop"
-              className="hidden md:inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-soft hover:text-bamboo px-2"
+              className="hidden @min-[48rem]:inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-soft hover:text-bamboo px-2"
             >
               <Search className="size-4" />
               Search
             </Link>
             <Link
               to={limited.active ? '/shop?limited=1' : '/shop'}
-              className="inline-flex btn-primary !py-2.5 !px-2.5 sm:!px-5 text-xs overflow-hidden min-w-0 truncate"
+              className="inline-flex btn-primary !py-2.5 !px-2.5 @min-[40rem]:!px-5 text-xs @max-[20rem]:!hidden overflow-hidden min-w-0 truncate"
             >
               {limited.active ? 'Shop this week' : 'Shop the house'}
             </Link>
             <button
               type="button"
-              className="lg:hidden p-2.5 rounded-xl border border-line bg-card"
+              className="@min-[76rem]:hidden p-2.5 rounded-xl border border-line bg-card"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               ref={menuButton}
@@ -185,7 +185,7 @@ export function Layout() {
         </div>
 
         {open && (
-          <div className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-paper/98 px-4 py-3 space-y-1 shadow-lg">
+          <div className="@min-[76rem]:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-paper/98 px-4 py-3 space-y-1 shadow-lg">
             {nav.map((item) => {
               const active = isActive(item)
               const to = item.kind === 'link' ? item.to : shopHref(item)
@@ -206,7 +206,7 @@ export function Layout() {
             <Link
               to={limited.active ? '/shop?limited=1' : '/shop'}
               onClick={() => setOpen(false)}
-              className="btn-primary w-full !py-3 mt-2 text-sm overflow-hidden min-w-0 truncate"
+              className="btn-primary w-full !py-3 mt-2 text-sm whitespace-normal"
             >
               {limited.active ? 'Shop this week' : 'Shop the house'}
             </Link>
