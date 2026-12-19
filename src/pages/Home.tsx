@@ -241,7 +241,7 @@ export function Home() {
           </div>
           <Link
             to="/shop"
-            className="text-sm font-semibold text-bamboo inline-flex items-center gap-1 shrink-0"
+            className="text-sm font-semibold text-bamboo inline-flex max-w-full items-center gap-1"
           >
             View all <ArrowRight className="size-4" />
           </Link>
@@ -455,7 +455,7 @@ export function Home() {
             </div>
             <Link
               to="/quiz"
-              className="text-sm font-semibold text-bamboo inline-flex items-center gap-1 shrink-0"
+              className="text-sm font-semibold text-bamboo inline-flex max-w-full items-center gap-1"
             >
               Take the vibe check <ArrowRight className="size-4" />
             </Link>
