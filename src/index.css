@@ -212,3 +212,8 @@
 html:has(#compare) {
   scroll-behavior: auto;
 }
+
+/* Let enlarged type wrap at the content edge without clipping long names. */
+main, footer {
+  overflow-wrap: anywhere;
+}

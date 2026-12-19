@@ -184,8 +184,8 @@ export function ProductPage() {
     <div className="pb-28">
       <Seo {...productSeo(p, enrichment)} />
       {/* Breadcrumb */}
-      <div className="border-b border-line bg-card">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center gap-2 text-xs text-muted">
+      <div className="@container border-b border-line bg-card">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex @max-[20rem]:flex-wrap items-center gap-2 text-xs text-muted">
           <Link to="/" className="hover:text-bamboo">
             Home
           </Link>

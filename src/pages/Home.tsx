@@ -232,7 +232,7 @@ export function Home() {
 
       {/* Featured grid */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
-        <div className="flex items-end justify-between gap-4 mb-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <p className="label-micro mb-2">Featured</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold">
