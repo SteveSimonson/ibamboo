@@ -232,7 +232,7 @@ export function Home() {
 
       {/* Featured grid */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
-        <div className="flex items-end justify-between gap-4 mb-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div>
             <p className="label-micro mb-2">Featured</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold">
@@ -241,7 +241,7 @@ export function Home() {
           </div>
           <Link
             to="/shop"
-            className="text-sm font-semibold text-bamboo inline-flex items-center gap-1 shrink-0"
+            className="text-sm font-semibold text-bamboo inline-flex max-w-full items-center gap-1"
           >
             View all <ArrowRight className="size-4" />
           </Link>
@@ -455,7 +455,7 @@ export function Home() {
             </div>
             <Link
               to="/quiz"
-              className="text-sm font-semibold text-bamboo inline-flex items-center gap-1 shrink-0"
+              className="text-sm font-semibold text-bamboo inline-flex max-w-full items-center gap-1"
             >
               Take the vibe check <ArrowRight className="size-4" />
             </Link>

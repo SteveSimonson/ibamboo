@@ -185,7 +185,7 @@ export function ProductPage() {
       <Seo {...productSeo(p, enrichment)} />
       {/* Breadcrumb */}
       <div className="border-b border-line bg-card">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center gap-2 text-xs text-muted">
+        <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap [&>a]:max-w-full [&>a]:flex-none items-center gap-2 text-xs text-muted">
           <Link to="/" className="hover:text-bamboo">
             Home
           </Link>
@@ -201,10 +201,10 @@ export function ProductPage() {
             {categoryLabel(product.category)}
           </Link>
           <span>/</span>
-          <span className="text-ink-soft truncate max-w-[12rem] sm:max-w-none">
+          <span className="text-ink-soft min-w-0 flex-[1_1_6rem] truncate">
             {product.name}
           </span>
-        </div>
+        </nav>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
