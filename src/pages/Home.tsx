@@ -123,7 +123,7 @@ export function Home() {
               <Clock3 className="size-3.5 text-gold shrink-0" />
               <span className="truncate">{limited.active ? 'Limited-time house edit' : isBlackFridaySeason() ? 'Black Friday list' : 'House edit'}</span>
             </p>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.05] text-balance drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
+            <h1 className="font-display text-[clamp(1.75rem,17.5vw,3rem)] sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.05] text-balance drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
               Living designed in bamboo.
             </h1>
             <p className="mt-5 text-lg sm:text-xl text-white/85 max-w-lg leading-relaxed font-light">
