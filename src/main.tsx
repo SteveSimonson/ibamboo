@@ -55,3 +55,7 @@ const app = (
 )
 if (rootEl.childElementCount > 0) hydrateRoot(rootEl, app)
 else createRoot(rootEl).render(app)
+
+// The JS shell clips the fallback article. Its links must not precede visible controls.
+const fallbackArticle = document.querySelector<HTMLElement>('html.js body > article#aeo-main')
+if (fallbackArticle) fallbackArticle.inert = true

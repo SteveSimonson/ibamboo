@@ -72,6 +72,12 @@ export function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <GlobalSeo />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:text-sm focus:font-bold"
+      >
+        Skip to main content
+      </a>
       {limited.active ? (
       <div className="bg-moss text-paper text-center text-[11px] sm:text-xs py-2.5 px-4 font-medium tracking-wide overflow-hidden min-w-0">
         <Link
@@ -214,7 +220,7 @@ export function Layout() {
         )}
       </header>
 
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20">
         <Outlet />
       </main>
 
