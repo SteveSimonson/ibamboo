@@ -30,7 +30,7 @@
           .copy svg{grid-area:1/1}
           .copy span{grid-area:1/2;font-size:inherit;text-align:left}
           .copy:not(.done) .success,.done .normal{visibility:hidden}
-          .done + [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+          [role=status]:empty,.done + [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
           input{box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid currentColor}
           [hidden]{display:none}span{font-size:13px}svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none}
         </style>
@@ -45,7 +45,7 @@
         </div>
         <input aria-label="Product link" hidden readonly>`
       const [share,copy] = root.querySelectorAll('button')
-      const status = root.querySelector('span')
+      const status = root.querySelector('[role=status]')
       const field = root.querySelector('input')
       share.hidden = typeof navigator.share !== 'function'
       let resetTimer
