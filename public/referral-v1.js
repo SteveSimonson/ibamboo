@@ -26,21 +26,37 @@
             border:1px solid currentColor;border-radius:32px;padding:7px 14px;font-weight:600}
           button:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
           button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-          input{box-sizing:border-box;width:100%;padding:8px;border:1px solid currentColor}
+          .copy{display:inline-grid;grid-template-columns:16px auto}
+          .copy svg{grid-area:1/1}
+          .copy span{grid-area:1/2;font-size:inherit;text-align:left}
+          .copy:not(.done) .success,.done .normal{visibility:hidden}
+          [role=status]:empty,.done + [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+          input{box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid currentColor}
           [hidden]{display:none}span{font-size:13px}svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none}
         </style>
         <div>
           <button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 13v8h16v-8"/></svg>Share</button>
-          <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Copy link</button>
+          <button type="button" class="copy" aria-label="Copy link"><svg class="normal" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+            <span class="normal">Copy link</span>
+            <svg class="success" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+            <span class="success">Copied</span>
+          </button>
           <span role="status"></span>
         </div>
         <input aria-label="Product link" hidden readonly>`
       const [share,copy] = root.querySelectorAll('button')
-      const status = root.querySelector('span')
+      const status = root.querySelector('[role=status]')
       const field = root.querySelector('input')
       share.hidden = typeof navigator.share !== 'function'
-      share.onclick = async () => {
+      let resetTimer
+      const clearFeedback = () => {
+        clearTimeout(resetTimer)
+        copy.classList.remove('done')
         status.textContent = ''
+      }
+      share.onclick = async () => {
+        clearFeedback()
+        field.hidden = true
         try {
           await navigator.share({title: document.title, url: link.href})
           record('share')
@@ -49,10 +65,13 @@
         }
       }
       copy.onclick = async () => {
+        clearFeedback()
         try {
           await navigator.clipboard.writeText(link.href)
           field.hidden = true
+          copy.classList.add('done')
           status.textContent = 'Link copied'
+          resetTimer = setTimeout(clearFeedback, 2500)
           record('copy')
         } catch {
           field.value = link.href
