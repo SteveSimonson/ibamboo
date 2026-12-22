@@ -31,6 +31,7 @@
           .copy span{grid-area:1/2;font-size:inherit;text-align:left}
           .copy:not(.done) .success,.done .normal{visibility:hidden}
           [role=status]:empty,.done + [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+          section button{flex:none;white-space:nowrap}
           section{display:flex;align-items:center;gap:8px;margin:8px 0}
           input{min-width:0;box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid currentColor}
           [hidden]{display:none}span{font-size:13px}svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none}
@@ -101,6 +102,10 @@
           status.textContent = 'Copy the selected link, then choose Done.'
           field.focus()
           field.select()
+          const bounds = manual.getBoundingClientRect()
+          if (bounds.bottom > window.innerHeight - 120 || bounds.top < 96) {
+            manual.scrollIntoView({block: 'center', behavior: 'instant'})
+          }
         }
       }
       this.track = e => {
