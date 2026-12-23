@@ -1,6 +1,34 @@
 // Public product URLs only. No recipient details, arbitrary parameters or persistent IDs.
 (() => {
   if (!window.customElements || customElements.get('product-share')) return
+  // A sticky header or purchase bar can cover a control the browser considers in view.
+  document.addEventListener('focusin', event => {
+    if (!location.pathname.startsWith('/product/')) return
+    const control = event.composedPath()[0]
+    if (!(control instanceof HTMLElement) || !control.matches('button:focus-visible, a[href]:focus-visible')) return
+    if (!event.target.closest('main, product-share')) return
+    requestAnimationFrame(() => {
+      if (!control.matches(':focus-visible')) return
+      const box = control.getBoundingClientRect()
+      const x = box.left + box.width / 2
+      if (!box.height || box.height >= innerHeight || x < 0 || x >= innerWidth) return
+      const covered = y => {
+        if (y < 0 || y >= innerHeight) return true
+        let hit = document.elementFromPoint(x, y)
+        if (!hit || event.target.contains(hit)) return false
+        while (hit && !hit.contains(event.target)) {
+          const position = getComputedStyle(hit).position
+          if (position === 'sticky' || position === 'fixed') return true
+          hit = hit.parentElement
+        }
+        return false
+      }
+      if (covered(box.top + 1) || covered(box.bottom - 1)) {
+        control.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})
+      }
+    })
+  })
+
   const channels = ['friend', 'newsletter', 'social', 'partner']
   class ProductShare extends HTMLElement {
     connectedCallback() {
