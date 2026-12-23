@@ -2,11 +2,12 @@
 (() => {
   if (!window.customElements || customElements.get('product-share')) return
   // A sticky header or purchase bar can cover a control the browser considers in view.
-  document.addEventListener('focusin', event => {
+  function revealFocus(event) {
     if (!location.pathname.startsWith('/product/')) return
-    const control = event.composedPath()[0]
+    const control = event.target
     if (!(control instanceof HTMLElement) || !control.matches('button:focus-visible, a[href]:focus-visible')) return
-    if (!event.target.closest('main, product-share')) return
+    const owner = control.getRootNode().host || control
+    if (!owner.closest('main, product-share')) return
     requestAnimationFrame(() => {
       if (!control.matches(':focus-visible')) return
       const box = control.getBoundingClientRect()
@@ -15,8 +16,8 @@
       const covered = y => {
         if (y < 0 || y >= innerHeight) return true
         let hit = document.elementFromPoint(x, y)
-        if (!hit || event.target.contains(hit)) return false
-        while (hit && !hit.contains(event.target)) {
+        if (!hit || owner.contains(hit)) return false
+        while (hit && !hit.contains(owner)) {
           const position = getComputedStyle(hit).position
           if (position === 'sticky' || position === 'fixed') return true
           hit = hit.parentElement
@@ -27,7 +28,8 @@
         control.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})
       }
     })
-  })
+  }
+  document.addEventListener('focusin', revealFocus)
 
   const channels = ['friend', 'newsletter', 'social', 'partner']
   class ProductShare extends HTMLElement {
@@ -45,6 +47,8 @@
         }).catch(() => {})
       }
       const root = this.attachShadow({mode: 'open'})
+      // Focus moves between shadow controls do not bubble past their host.
+      root.addEventListener('focusin', revealFocus)
       root.innerHTML = `
         <style>
           :host{display:block;margin:6px 0;color:inherit;font:inherit}
