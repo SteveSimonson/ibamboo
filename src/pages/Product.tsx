@@ -250,10 +250,12 @@ export function ProductPage() {
               {/* Reliable listing photos stay inside the media stage instead of
                   creating an unpredictable second row below it. */}
               {thumbs.length > 1 && (
-                <div className="absolute inset-x-3 bottom-3 flex gap-2 overflow-x-auto rounded-2xl border border-line/80 bg-card/95 p-2 shadow-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-[calc(100%-2rem)]">
-                {thumbs.map((src) => (
+                <div role="group" aria-label="Product images" className="absolute inset-x-3 bottom-3 flex gap-2 overflow-x-auto rounded-2xl border border-line/80 bg-card/95 p-2 shadow-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-[calc(100%-2rem)]">
+                {thumbs.map((src, index) => (
                   <button
                     key={src}
+                    aria-label={`View image ${index + 1} of ${thumbs.length}`}
+                    aria-pressed={main === src}
                     type="button"
                     onClick={() => {
                       setMainSrc(src)
