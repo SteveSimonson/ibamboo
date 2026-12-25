@@ -85,6 +85,10 @@
       const status = root.querySelector('[role=status]')
       const field = root.querySelector('input')
       const manual = root.querySelector('section')
+      // A tap can collapse the automatic selection on touch screens.
+      field.addEventListener('click', () => {
+        if (field.selectionStart === field.selectionEnd) field.select()
+      })
       share.hidden = typeof navigator.share !== 'function'
       let resetTimer, action = 0
       const clearFeedback = () => {
@@ -117,6 +121,7 @@
         }
       }
       copy.onclick = async () => {
+        const startFocus = root.activeElement || document.activeElement
         const request = ++action
         clearFeedback()
         try {
@@ -129,6 +134,8 @@
           record('copy')
         } catch {
           if (request !== action) return
+          // A delayed permission denial must not pull focus back from another control.
+          if (!this.isConnected || (root.activeElement || document.activeElement) !== startFocus) return
           field.value = link.href
           manual.hidden = false
           status.textContent = 'Copy the selected link, then choose Done.'
