@@ -224,9 +224,9 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="mt-auto bg-charcoal text-paper">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 grid md:grid-cols-12 gap-10">
-          <div className="md:col-span-5 space-y-5">
+      <footer className="@container mt-auto bg-charcoal text-paper">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 grid @min-[36rem]:grid-cols-2 @min-[64rem]:grid-cols-12 gap-10">
+          <div className="@min-[64rem]:col-span-5 space-y-5">
             <Link to="/" className="inline-block">
               <img
                 src="/brand/logo-wordmark-white.png"
@@ -242,7 +242,7 @@ export function Layout() {
               and home.
             </p>
           </div>
-          <div className="md:col-span-2">
+          <div className="@min-[64rem]:col-span-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold mb-4">
               Shop
             </p>
@@ -269,7 +269,7 @@ export function Layout() {
               </li>
             </ul>
           </div>
-          <div className="md:col-span-2">
+          <div className="@min-[64rem]:col-span-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold mb-4">
               Brand
             </p>
@@ -294,7 +294,7 @@ export function Layout() {
               </li>
             </ul>
           </div>
-          <div className="md:col-span-3">
+          <div className="@min-[64rem]:col-span-3">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold mb-4">
               Vibes
             </p>
