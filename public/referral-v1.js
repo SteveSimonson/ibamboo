@@ -53,7 +53,7 @@
         <style>
           :host{display:block;margin:6px 0;color:inherit;font:inherit}
           div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-          button,input{font:inherit;font-size:14px;color:inherit;background:transparent}
+          button,input{font:inherit;font-size:max(14px,.875rem);line-height:1.35;color:inherit;background:transparent}
           button{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;
             border:1px solid currentColor;border-radius:32px;padding:7px 14px;font-weight:600}
           button:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
@@ -64,9 +64,9 @@
           .copy:not(.done) .success,.done .normal{visibility:hidden}
           [role=status]:empty,.done + [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
           section button{flex:none;white-space:nowrap}
-          section{display:flex;align-items:center;gap:8px;margin:8px 0}
-          input{min-width:0;box-sizing:border-box;width:100%;min-height:44px;font-size:16px;padding:8px;border:1px solid currentColor}
-          [hidden]{display:none}span{font-size:13px}svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none}
+          section{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+          input{min-width:0;box-sizing:border-box;width:100%;min-height:44px;font-size:max(16px,1rem);flex:1 1 9rem;padding:8px;border:1px solid currentColor}
+          [hidden]{display:none}span{font-size:max(13px,.8125rem);line-height:1.35}svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none}
         </style>
         <div>
           <button type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 13v8h16v-8"/></svg>Share</button>
