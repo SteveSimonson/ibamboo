@@ -217,3 +217,23 @@ html:has(#compare) {
 main, footer {
   overflow-wrap: anywhere;
 }
+
+/* Keep footer navigation easy to tap without adding gaps between rows. */
+footer ul > li {
+  margin-block: 0;
+}
+
+footer ul > li > a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+footer ul > li > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

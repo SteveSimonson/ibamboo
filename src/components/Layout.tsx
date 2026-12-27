@@ -283,6 +283,8 @@ export function Layout() {
                 <Link to="/guides" className="hover:text-leaf">
                   Buyer guides
                 </Link>
+              </li>
+              <li>
                 <Link to="/gifts" className="hover:text-leaf">
                   Gift guides
                 </Link>
