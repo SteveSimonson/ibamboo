@@ -185,23 +185,23 @@ export function ProductPage() {
       <Seo {...productSeo(p, enrichment)} />
       {/* Breadcrumb */}
       <div className="border-b border-line bg-card">
-        <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap [&>a]:max-w-full [&>a]:flex-none items-center gap-2 text-xs text-muted">
+        <nav aria-label="Breadcrumb" className="[&>a]:min-w-[44px] [&>a]:focus-visible:outline-2 [&>a]:focus-visible:outline-offset-2 [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center mx-auto max-w-7xl px-4 sm:px-6 py-1 flex flex-wrap [&>a]:max-w-full [&>a]:flex-none items-center gap-x-2 gap-y-1 text-xs text-muted">
           <Link to="/" className="hover:text-bamboo">
             Home
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link to="/shop" className="hover:text-bamboo">
             Shop
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link
             to={`/shop?cat=${product.category}`}
             className="hover:text-bamboo"
           >
             {categoryLabel(product.category)}
           </Link>
-          <span>/</span>
-          <span className="text-ink-soft min-w-0 flex-[1_1_6rem] truncate">
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-ink-soft min-w-0 flex-[1_1_6rem] truncate">
             {product.name}
           </span>
         </nav>
