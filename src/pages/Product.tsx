@@ -250,7 +250,7 @@ export function ProductPage() {
               {/* Reliable listing photos stay inside the media stage instead of
                   creating an unpredictable second row below it. */}
               {thumbs.length > 1 && (
-                <div role="group" aria-label="Product images" className="absolute inset-x-3 bottom-3 flex gap-2 overflow-x-auto rounded-2xl border border-line/80 bg-card/95 p-2 shadow-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-[calc(100%-2rem)]">
+                <div role="group" aria-label="Product images" onKeyDown={navigateGallery} className="absolute inset-x-3 bottom-3 flex gap-2 overflow-x-auto rounded-2xl border border-line/80 bg-card/95 p-2 shadow-lg backdrop-blur sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-[calc(100%-2rem)]">
                 {thumbs.map((src, index) => (
                   <button
                     key={src}
@@ -615,4 +615,25 @@ export function ProductPage() {
       )}
     </div>
   )
+}
+
+function navigateGallery(event: import('react').KeyboardEvent<HTMLDivElement>) {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  if (!(event.target instanceof HTMLButtonElement)) return
+  const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
+  const index = buttons.indexOf(event.target)
+  const count = buttons.length
+  if (index < 0 || count < 2) return
+  let next
+  switch (event.key) {
+    case 'ArrowRight': next = (index + 1) % count; break
+    case 'ArrowLeft': next = (index + count - 1) % count; break
+    case 'Home': next = 0; break
+    case 'End': next = count - 1; break
+    default: return
+  }
+  event.preventDefault()
+  buttons[next].focus()
+  buttons[next].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+  buttons[next].click()
 }
