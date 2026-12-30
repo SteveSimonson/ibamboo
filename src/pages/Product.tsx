@@ -210,7 +210,7 @@ export function ProductPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
         <Link
           to="/shop"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-bamboo mb-8"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-bamboo mb-2 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <ArrowLeft className="size-4" /> Back to shop
         </Link>
@@ -314,7 +314,7 @@ export function ProductPage() {
             </div>
 
             {shopUrl && <p className="text-sm text-ink-soft">{AFFILIATE_DISCLOSURE}</p>}
-            <a className="inline-block text-sm font-semibold underline underline-offset-4" href="#compare">
+            <a className="inline-flex items-center min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 text-sm font-semibold underline underline-offset-4" href="#compare">
               {similar.length ? 'Compare alternatives' : 'How we choose'}
             </a>
 
@@ -330,7 +330,7 @@ export function ProductPage() {
                     <Link
                       key={g.slug}
                       to={`/gifts/${g.slug}`}
-                      className="rounded-full border border-bamboo/25 bg-bamboo/5 px-3 py-1 text-xs font-semibold text-bamboo hover:border-bamboo/50 transition"
+                      className="inline-flex items-center min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 rounded-full border border-bamboo/25 bg-bamboo/5 px-3 py-1 text-xs font-semibold text-bamboo hover:border-bamboo/50 transition"
                     >
                       {g.title}
                     </Link>
