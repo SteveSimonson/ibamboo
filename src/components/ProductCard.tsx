@@ -153,7 +153,7 @@ export function ProductCard({
           href={shopUrl}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="btn-amazon !w-full !py-2.5 !text-xs"
+          className="min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink btn-amazon !w-full !py-2.5 !text-xs"
           onClick={(e) => {
             e.stopPropagation()
             trackAmazonClick({
