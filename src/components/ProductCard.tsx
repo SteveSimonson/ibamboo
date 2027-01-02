@@ -166,6 +166,7 @@ export function ProductCard({
           }}
         >
           Amazon (paid link) <ExternalLink className="size-3.5" />
+          <span className="sr-only"> — {product.name} (opens in a new tab)</span>
         </a>
       </div>
     </article>
